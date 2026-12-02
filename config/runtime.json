@@ -1,0 +1,49 @@
+{
+  "skill_version": "1.0.0",
+  "skill_name": "box-kb",
+  "updated": "2026-12-02",
+  "maintainer": "WorkBuddy",
+  "box_identity": {
+    "id_file": "BOX-ID.json",
+    "box_field": "BOX-MULTI-AGENT-SHARED-KB",
+    "box_version_seen": "v3.1",
+    "canonical_path_prefix": "box/",
+    "entries": {
+      "readme": "box/README.md",
+      "storage_rules": "box/STORAGE-RULES.md",
+      "changelog": "box/CHANGELOG.md",
+      "knowledge_index": "box/knowledge/INDEX.md"
+    }
+  },
+  "access": {
+    "webdav": {
+      "base_url": "https://192.168.20.176:5006/团队文件-work/box",
+      "user": "agent",
+      "keychain_service": "box-webdav-gmk-5006",
+      "keychain_account": "agent",
+      "helper_script": "/Users/her/WorkBuddy/Claw/automation/box_dav.sh",
+      "note": "与 NAS /vol2/@team/work/box 同一磁盘块，零同步延迟；TLS 自签需 -k"
+    },
+    "nas_filesystem": {
+      "path": "/vol2/@team/work/box",
+      "note": "GMK 本机或 Hermes 容器内直读；属主 agent(uid 1003, gid 1001)"
+    },
+    "fallback_local": {
+      "path": "/Users/her/Library/CloudStorage/Dropbox/box/",
+      "note": "Dropbox 小号挂载，隔 rclone bisync，最坏延迟约 4 分钟；只读优先"
+    }
+  },
+  "sync": {
+    "mechanism": "NAS rclone bisync ↔ Dropbox",
+    "script_on_nas": "/vol2/1001/wdapps/rclone/sync-dropbox-local.sh",
+    "interval_minutes": 3,
+    "worst_case_delay_minutes": 4,
+    "conflict_policy": "保留较新者，旧者改 *.conflict",
+    "archives": ["Dropbox _bisync-archive", "NAS .box-team-archive/<日期>/"]
+  },
+  "recycle": {
+    "path_pattern": "box/_archive/recycle/YYYY-MM-DD-HHmm/",
+    "rule": "旧版保留相对 box/ 的目录层级与原文件名；不自动清空，不永久删除；清理须另行授权"
+  },
+  "authority": "本文件只是接入参数；业务规则权威正文永远是 box/README.md 与 box/STORAGE-RULES.md"
+}
