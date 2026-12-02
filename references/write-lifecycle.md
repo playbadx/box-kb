@@ -34,7 +34,7 @@
 | 已确认的技术方案/经验 | `knowledge/tech/`（或 ai/market/design） | 查重后新增或增量更新 |
 | 研究分析（AI/市场等） | `research/<领域>/` | `YYYY-MM-DD-主题.md`，保留研究时点 |
 | 原始参考资料/图片/模板 | `resources/` | 保留原件与原名 |
-| 公共 Skill | **GitHub** | BOX 仅登记入口（resources/box-kb-skill安装指引.md），不镜像正文 |
+| 公共 Skill | **GitHub** | BOX 仅登记入口（box-kb-skill安装指引.md（box 根目录）），不镜像正文 |
 | 可复用正式成品 | `outputs/` | 保留独立成果 |
 | 符合边界但归属未明 | `inbox/` | 暂存待分类，不作有效知识依据 |
 | 旧版本文件 | `_archive/recycle/<批次>/` | 保留历史，不永久删除 |
