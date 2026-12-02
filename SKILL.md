@@ -13,11 +13,13 @@ BOX 是用户多个 AI 助理（ChatGPT / Hermes / WorkBuddy / Codex）**共用*
 2. `config/runtime.json` —— 接入参数唯一来源（端点、凭据服务名、BOX 身份、回收站路径）。
 3. 本 skill 各文档 —— 操作化摘要与流程导航，不复制知识正文。
 
-## 快速接入（wb 默认路径）
+## 快速接入（WebDAV 通道示例；filesystem/dropbox 通道直接读文件即可，无需脚本）
+
+先按设备选通道（见 references/device-porting.md）：NAS 本机/容器直读文件系统；局域网走 WebDAV；**外网走 fnOS 远程 WebDAV（正常 TLS）**；云端 Agent 走 Dropbox。以下仅 WebDAV 通道：
 
 ```bash
-S=<本skill目录>/scripts/box_dav.sh        # 仓库自带，clone 即可用
-export BOX_ALLOW_INSECURE=1               # 内网自签证书场景；有 CA 时改用 BOX_CA_CERT
+S=<本skill目录>/scripts/box_dav.sh        # 仓库自带；端点/凭据先填 runtime.local.json
+export BOX_ALLOW_INSECURE=1               # 仅内网自签证书场景；公网端点禁用，走正常校验
 $S cred-check              # 验凭据条目存在（不输出密码）
 $S id                      # 验 BOX-ID.json：box == BOX-MULTI-AGENT-SHARED-KB
 $S ls                      # 列根目录

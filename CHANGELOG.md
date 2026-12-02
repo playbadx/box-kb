@@ -1,5 +1,14 @@
 # CHANGELOG — box-kb skill
 
+## 1.2.0 (2026-12-03)
+
+通用性迭代（用户指示："skill 要考虑通用性，而不是只为 wb 一个人服务"；"box 里不要写连接方式和强制要求"）：
+- **通道类型化**：runtime.json 改为四种通道并列（filesystem / webdav_lan / webdav_remote / dropbox），公共配置**不含任何设备专属端点/路径/凭据默认值**；实际参数全部进各自 runtime.local.json。
+- **新增外网通道**：fnOS 自带远程 WebDAV 作为外网 Agent 的正式选项（公网端点强制正常 TLS，脚本拒绝 insecure）。
+- **脚本去绑定**：box_dav.sh 明确"仅 WebDAV 通道可选工具"；无 local 配置时给出引导而非报错崩溃；filesystem/dropbox 通道无需任何脚本。
+- device-porting / retrieval / verification / SKILL 同步去 wb 中心化表述；各 Agent 当前通道降级为"示例，非强制"。
+- box 内 resources/skills/README.md 同步删除连接方式与强制验证步骤（另行按回收站机制更新）。
+
 ## 1.1.0 (2026-12-02)
 
 安全与可移植性迭代（ChatGPT 审查 + wb 裁决，用户确认范围）：

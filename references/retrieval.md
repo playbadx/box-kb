@@ -2,7 +2,7 @@
 
 ## 读取顺序（固定）
 
-1. **验身份**：读根目录 `BOX-ID.json`，确认 `box` 字段为 `BOX-MULTI-AGENT-SHARED-KB`。任何目录读到该文件并通过核验，即是 BOX，与实际挂载前缀无关。核验命令：`box_dav.sh id`。
+1. **验身份**：读根目录 `BOX-ID.json`，确认 `box` 字段为 `BOX-MULTI-AGENT-SHARED-KB`。任何目录读到该文件并通过核验，即是 BOX，与实际挂载前缀无关。核验：读该文件比对 `box` 字段（WebDAV 通道可用 `scripts/box_dav.sh id`）。
 2. **读总入口**：`box/README.md`（定位、边界、目录结构）。
 3. **读存放规则**：`box/STORAGE-RULES.md`（命名、更新、核验规则）——写入前必读，只读检索可跳过。
 4. **找内容**：从 `box/knowledge/INDEX.md`（知识发现入口，含权威正文和来源线索）定位目标文件；INDEX 未覆盖时按目录结构浏览：
@@ -11,7 +11,7 @@
    - `resources/`：原始参考资料、素材、模板、可复用 Skill
    - `outputs/`：可独立复用的有效成果
    - `inbox/`：未分类待归档资料
-5. **取文件**：`box_dav.sh get <相对路径>`，如 `box_dav.sh get knowledge/INDEX.md`。
+5. **取文件**：用本设备通道读取相对路径，如 `knowledge/INDEX.md`（WebDAV 通道可用 `scripts/box_dav.sh get`；文件系统/Dropbox 直接读）。
 
 ## 排除规则
 
@@ -21,11 +21,14 @@
 
 ## 通道选择
 
-| 场景 | 通道 | 说明 |
+通道按设备自选（详见 device-porting.md），读取顺序与规则**与通道无关**：
+
+| 场景 | 通道 | 时效 |
 |---|---|---|
-| 常规读写 | WebDAV 5006（runtime.json `access.webdav`） | 与 NAS 磁盘同一块，零同步延迟 |
-| WebDAV 不可达 | 本地 Dropbox 挂载（runtime.json `access.fallback_local`） | 隔一层 bisync，最坏差约 4 分钟；只读优先 |
-| NAS 本机执行（如 Hermes 容器内） | 直接文件系统路径 | 见 device-porting.md |
+| NAS 本机 / 容器内 | 文件系统直读 | 同源即时 |
+| 局域网设备 | WebDAV（如飞牛 5006） | 同源即时 |
+| 外网设备 | fnOS 远程 WebDAV 或其他安全隧道 | 同源即时（同一 NAS） |
+| 云端 / 无直连 | Dropbox 连接器或本地挂载 | bisync 正常约 4 分钟，异常更久 |
 
 ## 引用规范
 

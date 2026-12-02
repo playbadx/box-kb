@@ -46,10 +46,18 @@ sys.exit(1)
 PYEOF
 }
 
-BASE="${BOX_BASE_URL:-$(cfg access.webdav.base_url)}"
-USER="${BOX_USER:-$(cfg access.webdav.user)}"
-KC_SERVICE="${BOX_KC_SERVICE:-$(cfg access.webdav.keychain_service)}"
-KC_ACCOUNT="${BOX_KC_ACCOUNT:-$(cfg access.webdav.keychain_account)}"
+# 本脚本仅服务 WebDAV 通道（局域网或 fnOS 远程均可）；文件系统/Dropbox 通道无需本脚本。
+# 端点/账号无公共默认：必须由 runtime.local.json 或环境变量提供（通用性：不绑定任何一台设备）。
+BASE="${BOX_BASE_URL:-$(cfg access.webdav.base_url || true)}"
+USER="${BOX_USER:-$(cfg access.webdav.user || true)}"
+KC_SERVICE="${BOX_KC_SERVICE:-$(cfg access.webdav.keychain_service || true)}"
+KC_ACCOUNT="${BOX_KC_ACCOUNT:-$(cfg access.webdav.keychain_account || true)}"
+if [ -z "$BASE" ] || [ -z "$KC_SERVICE" ]; then
+  echo "未配置 WebDAV 通道：复制 config/runtime.local.example.json 为 config/runtime.local.json 填写 base_url/凭据服务名，或用 BOX_BASE_URL/BOX_KC_SERVICE 环境变量。文件系统/Dropbox 通道无需本脚本。" >&2
+  exit 1
+fi
+[ -n "$USER" ] || USER=agent
+[ -n "$KC_ACCOUNT" ] || KC_ACCOUNT="$USER"
 
 # --- TLS 策略 ---
 TLS_ARGS=()

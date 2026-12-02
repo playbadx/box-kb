@@ -11,24 +11,31 @@
 
 ## 各 Agent 通道矩阵
 
-| Agent | 运行位置 | 首选通道 | 备选 | 凭据存放 |
-|---|---|---|---|---|
-| **WorkBuddy** | iMac (macOS) | WebDAV 5006 + `automation/box_dav.sh` | 本地 Dropbox 挂载（只读优先） | macOS 钥匙串 `box-webdav-gmk-5006` |
-| **Hermes** | GMK 容器 | 文件系统直读 `/vol2/@team/work/box`（零延迟） | WebDAV 5006（容器内 curl） | 容器 .env（Hermes 自己的约定，wb 不改） |
-| **Codex** | Mac / 服务器 | WebDAV 5006（同一凭据）或 NAS SSH 执行 | 本地 Dropbox 挂载 | 各自平台密钥机制 |
-| **ChatGPT** | 云端 | Dropbox 官方连接器（只能看到共享的 box/） | 无 | Dropbox OAuth（小号） |
+**通道按设备环境自选，不绑定任何 Agent。** 四种通道类型（runtime.json `channel_types`）：
 
-- WebDAV 端点与凭据服务名见 `config/runtime.json`（单一参数源）。
+| 通道类型 | 适用场景 | 示例 | 时效 |
+|---|---|---|---|
+| `filesystem` | NAS 本机 / 容器内已挂载 | Hermes 直读 `/vol2/@team/work/box` | 同源即时 |
+| `webdav_lan` | 局域网内设备 | wb → 飞牛团队文件 WebDAV 5006 + scripts/box_dav.sh | 同源即时 |
+| `webdav_remote` | **外网设备** | fnOS 自带远程访问 WebDAV，或其他安全隧道 | 同源即时（同一 NAS） |
+| `dropbox` | 云端 Agent / 无 NAS 直连 | ChatGPT Dropbox 连接器；本地 Dropbox 挂载 | bisync 正常约 4 分钟 |
+
+当前各 Agent 实际选择（示例，非强制）：wb=webdav_lan（备选本地 Dropbox 只读）；Hermes=filesystem；Codex=按所在设备选 webdav_lan/remote 或 filesystem；ChatGPT=dropbox。凭据一律存各自平台密钥机制（macOS 钥匙串 / 容器 .env / OAuth），不落明文。
+
+**外网通道注意**：fnOS 远程 WebDAV 走公网域名，**必须正常 TLS 校验**（fnOS 远程访问有正式证书）；`BOX_ALLOW_INSECURE` 仅限内网 IP，脚本会拒绝公网端点。远程端点地址/端口以用户当次提供为准，不写死在本 skill。
+
+- 通道类型与示例见 `config/runtime.json`；**实际端点/凭据/路径写各自 `runtime.local.json`**（公共配置不含任何设备专属值）。
 - ChatGPT 走 Dropbox 链路，写入经 bisync 回流，**最坏 4 分钟延迟**；其他 Agent 读 ChatGPT 刚写的内容时注意时效。
 - Dropbox 官方远程 MCP 仅对预登记客户端开放（Claude Code/Cursor/Codex 等），WorkBuddy 不可用。
 
 ## 移植到新设备 / 新 Agent 的步骤
 
 1. 复制本 skill 目录到目标平台的 skills 目录（wb 用户级为 `~/.workbuddy/skills/`）。
-2. 复制 `config/runtime.local.example.json` 为 `config/runtime.local.json`（已被 .gitignore 忽略，**不提交**），只写本机差异项（凭据服务名、本地挂载路径）。**不要改被 git 跟踪的 runtime.json**——那会导致 pull 冲突。加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖。
-3. 在目标平台密钥机制中存入 WebDAV 凭据（user=agent；密码向用户索取，不写入任何文件）。
-4. 验证：`id` 核验 BOX-ID → `ls` 根目录 → `get README.md` 读回。三步通过即接入完成。
-5. 无 helper 脚本的平台：按 runtime.json 参数用 curl 直接 PROPFIND/GET/PUT（注意中文路径 URL 编码）。
+2. **选通道**：按设备环境四选一（filesystem / webdav_lan / webdav_remote / dropbox）。文件系统与 Dropbox 通道**无需任何脚本**，直接读写即可。
+3. WebDAV 通道：复制 `config/runtime.local.example.json` 为 `config/runtime.local.json`（.gitignore 已忽略，**不提交**），填 base_url、账号、凭据服务名。**不要改被 git 跟踪的 runtime.json**。加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖。
+4. 在目标平台密钥机制中存入凭据（账号/密码向用户索取，不写入任何文件）。
+5. 验证（任何通道同样三步）：读 `BOX-ID.json` 核验身份 → 列根目录 → 读回 `README.md`。WebDAV 通道可用 `scripts/box_dav.sh id/ls/get`；其他通道用各自原生文件工具。
+6. 无 bash 的平台：按 local 配置用任意 HTTP 客户端 PROPFIND/GET/PUT（注意中文路径 URL 编码）；或直接用 filesystem/dropbox 通道。
 
 ## TLS 策略（scripts/box_dav.sh 已实现，不静默降级）
 
@@ -38,7 +45,7 @@
 | `BOX_ALLOW_INSECURE=1` | 显式允许 -k，**脚本校验端点必须是内网 IP**（192.168/10/172.16-31），公网端点直接拒绝 |
 | 都未配置 | 正常 TLS 校验；自签证书失败则**报错退出**（rc=90），提示配置方法，不自动降级 |
 
-wb 当前用 `BOX_ALLOW_INSECURE=1`（内网 192.168.20.176）；有条件时换 BOX_CA_CERT 更稳妥。
+自签证书仅出现在内网直连场景；fnOS 远程访问等公网端点有正式证书，走正常校验即可。
 
 ## 维护边界
 

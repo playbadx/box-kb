@@ -16,10 +16,14 @@ cp config/runtime.local.example.json config/runtime.local.json   # 填本机差�
 
 安装位置与凭据配置见 `references/device-porting.md`；升级 `fetch --tags` 后 checkout 新 tag。
 
-## 快速验证
+## 通道选择（按设备，不绑定 Agent）
+
+filesystem（NAS 本机/容器直读）· webdav_lan（局域网）· webdav_remote（外网走 fnOS 远程 WebDAV，正常 TLS）· dropbox（云端）。filesystem/dropbox 无需脚本。
+
+WebDAV 通道验证（先在 runtime.local.json 填端点与凭据服务名）：
 
 ```bash
-export BOX_ALLOW_INSECURE=1   # 内网自签证书；有 CA 用 BOX_CA_CERT
+export BOX_ALLOW_INSECURE=1   # 仅内网自签证书；公网端点禁用，有 CA 用 BOX_CA_CERT
 scripts/box_dav.sh cred-check && scripts/box_dav.sh id && scripts/box_dav.sh ls
 ```
 
