@@ -25,13 +25,23 @@
 ## 移植到新设备 / 新 Agent 的步骤
 
 1. 复制本 skill 目录到目标平台的 skills 目录（wb 用户级为 `~/.workbuddy/skills/`）。
-2. 改 `config/runtime.json` 的 `access` 段：helper_script 路径、凭据服务名按目标平台调整；`base_url` 不变（同一 NAS）。
+2. 复制 `config/runtime.local.example.json` 为 `config/runtime.local.json`（已被 .gitignore 忽略，**不提交**），只写本机差异项（凭据服务名、本地挂载路径）。**不要改被 git 跟踪的 runtime.json**——那会导致 pull 冲突。加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖。
 3. 在目标平台密钥机制中存入 WebDAV 凭据（user=agent；密码向用户索取，不写入任何文件）。
 4. 验证：`id` 核验 BOX-ID → `ls` 根目录 → `get README.md` 读回。三步通过即接入完成。
-5. 无 helper 脚本的平台：按 runtime.json 参数用 curl 直接 PROPFIND/GET/PUT（注意中文路径 URL 编码、自签证书 -k）。
+5. 无 helper 脚本的平台：按 runtime.json 参数用 curl 直接 PROPFIND/GET/PUT（注意中文路径 URL 编码）。
+
+## TLS 策略（scripts/box_dav.sh 已实现，不静默降级）
+
+| 配置 | 行为 |
+|---|---|
+| `BOX_CA_CERT=<ca.pem>` | 用指定 CA 校验（推荐，一次配置长期有效） |
+| `BOX_ALLOW_INSECURE=1` | 显式允许 -k，**脚本校验端点必须是内网 IP**（192.168/10/172.16-31），公网端点直接拒绝 |
+| 都未配置 | 正常 TLS 校验；自签证书失败则**报错退出**（rc=90），提示配置方法，不自动降级 |
+
+wb 当前用 `BOX_ALLOW_INSECURE=1`（内网 192.168.20.176）；有条件时换 BOX_CA_CERT 更稳妥。
 
 ## 维护边界
 
 - 本 skill 由 WorkBuddy 维护（用户 2026-12-02 指定），**写全所有 Agent 的对接方式**；但其他 Agent 自身的配置文件/凭据/约定不由 wb 改动。
-- 通道参数变更（端口/路径/凭据服务名）时：改 runtime.json → 同步本文件矩阵 → 记 CHANGELOG。
+- 通道参数变更（端口/路径）时：改公共 runtime.json → 同步本文件矩阵 → 记 CHANGELOG；设备专属值只进各自 runtime.local.json。
 - 业务规则变更永远发生在 box 内正文，由有权 Agent 按 STORAGE-RULES 更新，本 skill 只跟随不复制。

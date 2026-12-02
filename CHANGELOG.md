@@ -1,5 +1,17 @@
 # CHANGELOG — box-kb skill
 
+## 1.1.0 (2026-12-02)
+
+安全与可移植性迭代（ChatGPT 审查 + wb 裁决，用户确认范围）：
+- **凭据安全**：verification.md 移除 `-w` 存在性检查（会输出明文密码），新增 `cred-check` 子命令只判存在。
+- **配置分离**：runtime.json 公共化（去设备专属路径）；新增 runtime.local.example.json + .gitignore（local 不入 git）；加载优先级 local > public；BOX 身份与安全规则不可本地覆盖。
+- **脚本收编**：scripts/box_dav.sh 进仓库，clone 即用；新增 mv/cred-check；TLS 安全默认（BOX_CA_CERT 优先，BOX_ALLOW_INSECURE=1 显式且仅限内网 IP，证书失败报错 rc=90 不静默降级）。
+- **If-Match 实测**：飞牛 WebDAV 忽略 If-Match（过期/伪造 ETag 均 201 覆盖），条件写入不可用；文档明确并发实际边界——核心规则/INDEX 统一 wb 串行，其他 Agent 写前读/写后验/冲突即停；不部署分布式锁。
+- **版本口径**：安装/升级只 checkout 正式 Tag，不追 main；MAINTENANCE 增发布前静态+实操验收清单（不建测试框架）。
+- **措辞去绝对化**：bisync"最坏4分钟"→"正常约4分钟异常更久"；404/403"就是权限"→"优先排查权限+路径/编码/服务"；Dropbox MCP 不可用加核验日期。
+- **触发扩充**：description 增加历史决策/熟悉设备/复杂研究前/成果入库/共享规则核验等主动触发；普通问答不触发。
+- 新增仓库 README.md。不建：自动化测试框架、分布式锁、MCP Server。
+
 ## 1.0.1 (2026-12-02)
 
 - 发布机制定稿（用户指定）：唯一发布源改为 GitHub `playbadx/box-kb`（private），版本以 GitHub 为准；wb 本地目录为维护源（git 化 track origin/main）；其他 Agent 从 GitHub clone/pull 安装。更新 MAINTENANCE.md 与 SKILL.md 维护责任节。

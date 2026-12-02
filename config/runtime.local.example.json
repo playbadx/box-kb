@@ -1,0 +1,16 @@
+{
+  "_comment": "复制为 runtime.local.json（已被 .gitignore 忽略），只写本机差异项；BOX 身份与安全规则不可覆盖",
+  "access": {
+    "webdav": {
+      "keychain_service": "box-webdav-gmk-5006",
+      "keychain_account": "agent"
+    },
+    "fallback_local": {
+      "path": "/Users/<you>/Library/CloudStorage/Dropbox/box/"
+    }
+  },
+  "env_examples": {
+    "BOX_CA_CERT": "/path/to/nas-ca.pem",
+    "BOX_ALLOW_INSECURE": "1（仅内网端点）"
+  }
+}

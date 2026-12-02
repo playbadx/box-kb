@@ -1,5 +1,5 @@
 {
-  "skill_version": "1.0.1",
+  "skill_version": "1.1.0",
   "skill_name": "box-kb",
   "updated": "2026-12-02",
   "maintainer": "WorkBuddy",
@@ -21,23 +21,26 @@
       "user": "agent",
       "keychain_service": "box-webdav-gmk-5006",
       "keychain_account": "agent",
-      "helper_script": "/Users/her/WorkBuddy/Claw/automation/box_dav.sh",
-      "note": "与 NAS /vol2/@team/work/box 同一磁盘块，零同步延迟；TLS 自签需 -k"
+      "note": "与 NAS /vol2/@team/work/box 同一磁盘块，同源数据通常即时可读",
+      "helper_script": "scripts/box_dav.sh",
+      "tls": "默认正常证书校验；自签证书配 BOX_CA_CERT，或内网端点显式 BOX_ALLOW_INSECURE=1；不静默降级",
+      "conditional_write": "2026-12-02 实测：飞牛 WebDAV 忽略 If-Match（伪造 ETag 仍 201），条件写入不可用；核心规则/INDEX 更新统一由 WorkBuddy 串行执行"
     },
     "nas_filesystem": {
       "path": "/vol2/@team/work/box",
       "note": "GMK 本机或 Hermes 容器内直读；属主 agent(uid 1003, gid 1001)"
     },
     "fallback_local": {
-      "path": "/Users/her/Library/CloudStorage/Dropbox/box/",
-      "note": "Dropbox 小号挂载，隔 rclone bisync，最坏延迟约 4 分钟；只读优先"
+      "path": "<设备本地 Dropbox 挂载路径，写入 runtime.local.json>",
+      "note": "Dropbox 小号挂载，隔 rclone bisync，最坏延迟约 4 分钟；只读优先",
+      "wb_example": "/Users/her/Library/CloudStorage/Dropbox/box/"
     }
   },
   "sync": {
     "mechanism": "NAS rclone bisync ↔ Dropbox",
-    "script_on_nas": "/vol2/1001/wdapps/rclone/sync-dropbox-local.sh",
+    "script_on_nas": "<NAS 侧 bisync 脚本路径，见 device-porting.md>",
     "interval_minutes": 3,
-    "worst_case_delay_minutes": 4,
+    "worst_case_delay_minutes": "正常约 4，异常时可能更久",
     "conflict_policy": "保留较新者，旧者改 *.conflict",
     "archives": [
       "Dropbox _bisync-archive",
@@ -55,5 +58,6 @@
     "visibility": "private",
     "local_maintainer_path": "/Users/her/.workbuddy/skills/box-kb",
     "install": "git clone 到各自 skills 目录；更新用 git pull --ff-only"
-  }
+  },
+  "local_override": "config/runtime.local.json（git 忽略，不发布）；加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖"
 }
