@@ -64,5 +64,5 @@
     "distribution_entry": "box/box-kb-skill安装指引.md（box 根目录，安装说明唯一入口）"
   },
   "local_override": "config/runtime.local.json（git 忽略，不发布）；加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖",
-  "positioning": "文件存放管理员：统一多 Agent BOX 存放规范；分发入口在 box/resources/box-kb-skill安装指引.md，不在本 skill"
+  "positioning": "文件存放管理员：统一多 Agent BOX 存放规范；分发入口在 box/box-kb-skill安装指引.md（根目录），不在本 skill"
 }

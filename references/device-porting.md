@@ -30,7 +30,7 @@
 
 ## 新设备 / 新 Agent 接入步骤（装好本 skill 之后）
 
-> 下载安装方式见 `box/resources/box-kb-skill安装指引.md`（分发入口在 box，不在本 skill）。以下只讲接入配置。
+> 下载安装方式见 `box/box-kb-skill安装指引.md`（分发入口在 box，不在本 skill）。以下只讲接入配置。
 
 1. **选通道**：按设备环境四选一（filesystem / webdav_lan / webdav_remote / dropbox）。文件系统与 Dropbox 通道**无需任何脚本**，直接读写即可。
 2. WebDAV 通道：复制 `config/runtime.local.example.json` 为 `config/runtime.local.json`（.gitignore 已忽略，**不提交**），填 base_url、账号、凭据服务名。**不要改被 git 跟踪的 runtime.json**。加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖。
