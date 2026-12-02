@@ -1,5 +1,9 @@
 # CHANGELOG — box-kb skill
 
+## 1.0.1 (2026-12-02)
+
+- 发布机制定稿（用户指定）：唯一发布源改为 GitHub `playbadx/box-kb`（private），版本以 GitHub 为准；wb 本地目录为维护源（git 化 track origin/main）；其他 Agent 从 GitHub clone/pull 安装。更新 MAINTENANCE.md 与 SKILL.md 维护责任节。
+
 ## 1.0.0 (2026-12-02)
 
 - 首版。按用户定稿的完整分层结构创建：SKILL.md / config/runtime.json / references/{retrieval, write-lifecycle, verification, device-porting}.md / templates/output-contract.md / MAINTENANCE.md。

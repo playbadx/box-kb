@@ -49,7 +49,7 @@ $S put <本地文件> <相对路径>  # 写入（先过 4 问，见 write-lifecy
 
 ## 维护责任
 
-- 维护者：WorkBuddy（用户 2026-12-02 指定）；发布源：`~/.workbuddy/skills/box-kb/`（唯一维护源，不做多处副本）。
+- 维护者：WorkBuddy（用户 2026-12-02 指定）；**发布源：GitHub `playbadx/box-kb`（版本以 GitHub 为准）**；本地维护源 `~/.workbuddy/skills/box-kb/`。其他 Agent 从 GitHub clone/pull 安装到各自 skills 目录，见 MAINTENANCE.md。
 - 通道参数变更 → 改 runtime.json + device-porting.md 矩阵 + 记 CHANGELOG。
 - 业务规则变更永远发生在 box 内正文（按 STORAGE-RULES 流程），本 skill 只跟随。
 - 其他 Agent 的自身配置/凭据/约定不由本 skill 改动。

@@ -6,9 +6,18 @@
 - **维护范围**：本 skill 全部文件，含所有 Agent 的通道适配矩阵（device-porting.md）。
 - **不维护**：box 内业务规则正文（由有权 Agent 按 STORAGE-RULES 更新）；其他 Agent 自身的配置、凭据、约定。
 
-## 唯一发布源
+## 发布源与安装源（2026-12-02 用户定）
 
-`~/.workbuddy/skills/box-kb/`（用户级，跨项目生效）。不做多处副本；分发给其他 Agent 时以本目录为准复制，副本方不承担维护。
+- **唯一发布源：GitHub `playbadx/box-kb`（private）**，https://github.com/playbadx/box-kb 。版本以 GitHub 为准，发布打 tag（vX.Y.Z）。
+- **本地维护源**：`~/.workbuddy/skills/box-kb/`（wb 用户级，即本目录，已 git 化并 track origin/main）。wb 负责在此修改、自检、commit、push、打 tag。
+- **其他 Agent / 用户安装方式**：从 GitHub 拉取最新版安装到各自 skills 目录，不从 wb 本机复制：
+  ```bash
+  git clone https://github.com/playbadx/box-kb.git <各自skills目录>/box-kb
+  # 已安装的更新：
+  git -C <各自skills目录>/box-kb pull --ff-only
+  ```
+  安装后按 `references/device-porting.md` 调整 runtime.json 的 access 段并在各自平台存凭据。
+- 副本方不承担维护；发现问题的反馈路径是提 issue 或告知用户，由 wb 在维护源修改后发布。
 
 ## 升级触发与流程
 
@@ -19,7 +28,7 @@
 | 新 Agent 接入 | device-porting.md 增加通道行（只写通道，不写业务规则）→ CHANGELOG |
 | 实操踩坑 | 补进对应 reference 的排查表 → CHANGELOG |
 
-每次升级：版本号递增（语义化：参数/文案 patch，流程变化 minor，结构变化 major）→ 更新 runtime.json `skill_version` 与 `updated` → 记 CHANGELOG。
+每次升级：版本号递增（语义化：参数/文案 patch，流程变化 minor，结构变化 major）→ 更新 runtime.json `skill_version` 与 `updated` → 记 CHANGELOG → 一致性自检 → commit + push origin main → 打 tag vX.Y.Z 并推送。**未推送 GitHub 的本地改动不算发布。**
 
 ## 一致性自检（升级后必做）
 
