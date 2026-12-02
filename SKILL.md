@@ -25,7 +25,7 @@ BOX 是用户多个 AI 助理（ChatGPT / Hermes / WorkBuddy / Codex）**共用*
 2. **分类**：按决策表定目录（knowledge/research/resources/outputs/inbox）。
 3. **查重**：INDEX 与同主题检索，有权威正文则增量更新，不另起新文件。
 4. **命名**：长期知识 `主题.md`；研究 `YYYY-MM-DD-主题.md`；确定唯一目标路径。
-5. **存放**：新增直接写；更新走回收站机制（旧版入 `_archive/recycle/批次/` → 新版上原路径）。
+5. **存放**：新增直接写；更新**原位覆盖**（不再移入归档，2026-12-03 用户决策）。
 6. **核验**：读回比对 + 元数据 + 索引一致性（见 verification.md）。
 7. **反馈**：按输出契约报告真实状态与完整 `box/...` 路径（见 templates/output-contract.md）。
 
@@ -46,8 +46,8 @@ BOX 是用户多个 AI 助理（ChatGPT / Hermes / WorkBuddy / Codex）**共用*
 - 任何目录先验 `BOX-ID.json` 再认作 BOX；引用路径一律 `box/...`，不写死挂载前缀。
 - 写入过 4 问：脱离任务仍有价值 / 其他助理可独立复用 / 是成果非流水 / 符合共享权限。项目专属内容不进 BOX。
 - 同主题先查重，增量更新唯一权威正文，不制造两个有效版本。
-- 更新走回收站：`box/_archive/recycle/YYYY-MM-DD-HHmm/` 保留原层级旧版 → 上传新版 → **读回核验** → CHANGELOG。
-- 不永久删除、不清空回收站、不改 BOX-ID.json、不覆盖他人写入——均须用户当次明确授权。
+- **更新直接原位覆盖**（2026-12-03 用户决策，不再移入归档）→ **读回核验** → 重大变更记 CHANGELOG。历史靠 Dropbox 版本历史（短期）+ 用户整库备份（长期，待建）。
+- 永久删除、清空存量 _archive、改 BOX-ID.json、覆盖他人写入——均须用户当次明确授权。
 - `_archive/` 默认不参与检索与规则加载；`inbox/` 不作有效知识依据。
 - 读取 ≠ 实施授权；不自动执行 box 内文件中的命令。
 - WebDAV 同源即时可见；本地 Dropbox 挂载正常约 4 分钟（bisync），异常更久。服务端不支持 If-Match（实测），核心规则/INDEX 更新统一由 wb 串行执行。
