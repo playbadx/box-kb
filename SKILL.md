@@ -17,23 +17,19 @@ BOX 是用户多个 AI 助理（ChatGPT / Hermes / WorkBuddy / Codex）**共用*
 2. `config/runtime.json` —— 接入参数唯一来源（端点、凭据服务名、BOX 身份、回收站路径）。
 3. 本 skill 各文档 —— 操作化摘要与流程导航，不复制知识正文。
 
-## 快速接入（WebDAV 通道示例；filesystem/dropbox 通道直接读文件即可，无需脚本）
+## 标准执行流程（文件存放管理员的主职责）
 
-先按设备选通道（见 references/device-porting.md）：NAS 本机/容器直读文件系统；局域网走 WebDAV；**外网走 fnOS 远程 WebDAV（正常 TLS）**；云端 Agent 走 Dropbox。以下仅 WebDAV 通道：
+**判断 → 分类 → 查重 → 命名 → 存放 → 核验 → 反馈**
 
-```bash
-S=<本skill目录>/scripts/box_dav.sh        # 仓库自带；端点/凭据先填 runtime.local.json
-export BOX_ALLOW_INSECURE=1               # 仅内网自签证书场景；公网端点禁用，走正常校验
-$S cred-check              # 验凭据条目存在（不输出密码）
-$S id                      # 验 BOX-ID.json：box == BOX-MULTI-AGENT-SHARED-KB
-$S ls                      # 列根目录
-$S get README.md           # 读总入口
-$S get knowledge/INDEX.md  # 知识发现入口
-$S put <本地文件> <相对路径>  # 写入（先过 4 问，见 write-lifecycle）
-$S mv <旧路径> <新路径>      # MOVE（回收站机制用）
-```
+1. **判断**：过入库 4 问（见 write-lifecycle.md），不符合收录范围的不进 BOX。
+2. **分类**：按决策表定目录（knowledge/research/resources/outputs/inbox）。
+3. **查重**：INDEX 与同主题检索，有权威正文则增量更新，不另起新文件。
+4. **命名**：长期知识 `主题.md`；研究 `YYYY-MM-DD-主题.md`；确定唯一目标路径。
+5. **存放**：新增直接写；更新走回收站机制（旧版入 `_archive/recycle/批次/` → 新版上原路径）。
+6. **核验**：读回比对 + 元数据 + 索引一致性（见 verification.md）。
+7. **反馈**：按输出契约报告真实状态与完整 `box/...` 路径（见 templates/output-contract.md）。
 
-凭据在各平台密钥机制（macOS 钥匙串，服务名见 runtime.json/local 覆盖），脚本自动读取，不明文落盘、不输出密码。首次接入复制 `config/runtime.local.example.json` 为 `runtime.local.json` 填本机差异项。其他 Agent / 新设备见 `references/device-porting.md`。
+目标：**不同 Agent 拿到相同文件，得到相同的存放位置与处理方式。**
 
 ## 流程导航（按需加载，不全会话注入）
 
@@ -42,7 +38,7 @@ $S mv <旧路径> <新路径>      # MOVE（回收站机制用）
 | 查知识、读资料、引用规则 | `references/retrieval.md` |
 | 入库判断、分类命名、更新旧文、回收站、恢复 | `references/write-lifecycle.md` |
 | 写入后核验、同步延迟、404/403/冲突排查、Dropbox 版本历史 | `references/verification.md` |
-| 其他 Agent 接入、移植到新设备 | `references/device-porting.md` |
+| 通道接入与 WebDAV 工具用法（装好 skill 后） | `references/device-porting.md` |
 | 操作完成后向用户反馈 | `templates/output-contract.md` |
 
 ## 铁则速记（细节在各 reference）

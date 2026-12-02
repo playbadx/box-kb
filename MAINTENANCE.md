@@ -10,17 +10,7 @@
 
 - **唯一发布源：GitHub `playbadx/box-kb`（private）**，https://github.com/playbadx/box-kb 。版本以 GitHub 为准，发布打 tag（vX.Y.Z）。
 - **本地维护源**：`~/.workbuddy/skills/box-kb/`（wb 用户级，即本目录，已 git 化并 track origin/main）。wb 负责在此修改、自检、commit、push、打 tag。
-- **其他 Agent / 用户安装方式**：从 GitHub 拉取最新版安装到各自 skills 目录，不从 wb 本机复制：
-  ```bash
-  # 首次安装：clone 后 checkout 最新正式 tag（不追 main 开发提交）
-  git clone https://github.com/playbadx/box-kb.git <各自skills目录>/box-kb
-  git -C <各自skills目录>/box-kb checkout $(git -C <各自skills目录>/box-kb describe --tags --abbrev=0)
-  # 升级到新正式版本：
-  git -C <各自skills目录>/box-kb fetch --tags
-  git -C <各自skills目录>/box-kb checkout <新tag>
-  ```
-  **版本口径：main = wb 维护工作面；Tag = 正式发布；安装副本只 checkout Tag。** 未打 tag 的 main 提交不视为发布。
-  安装后按 `references/device-porting.md` 调整 runtime.json 的 access 段并在各自平台存凭据。
+- **其他 Agent 安装/升级**：唯一说明入口在 `box/resources/box-kb-skill安装指引.md`（本 skill 不重复维护安装教程）。版本口径：main = wb 维护工作面；**Tag = 正式发布**；安装副本只 checkout Tag，未打 tag 的提交不视为发布。
 - 副本方不承担维护；发现问题的反馈路径是提 issue 或告知用户，由 wb 在维护源修改后发布。
 
 ## 升级触发与流程

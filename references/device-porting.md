@@ -38,6 +38,19 @@
 4. 验证（任何通道同样三步）：读 `BOX-ID.json` 核验身份 → 列根目录 → 读回 `README.md`。WebDAV 通道可用 `scripts/box_dav.sh id/ls/get`；其他通道用各自原生文件工具。
 5. 无 bash 的平台：按 local 配置用任意 HTTP 客户端 PROPFIND/GET/PUT（注意中文路径 URL 编码）；或直接用 filesystem/dropbox 通道。
 
+## WebDAV 通道工具用法（scripts/box_dav.sh，可选）
+
+```bash
+S=<本skill目录>/scripts/box_dav.sh   # 端点/凭据先填 runtime.local.json
+export BOX_ALLOW_INSECURE=1          # 仅内网自签证书；公网端点禁用
+$S cred-check   # 验凭据存在（不输出密码）
+$S id           # 强制身份校验（不匹配即拒绝）
+$S ls / get <路径> / put <本地> <路径> / mkdir / mv <旧> <新>
+# del 须 BOX_ALLOW_DELETE=1（当次授权）；BOX-ID.json/README/STORAGE-RULES 受保护须 BOX_ALLOW_PROTECTED=1
+```
+
+安全边界（脚本内置）：HTTP 状态码校验（失败即停，MOVE 失败不继续替换）；写入前强制 BOX 身份校验；路径禁越界/绝对/URL；端点强制 HTTPS；insecure 仅限内网 IP（ipaddress 判定）。
+
 ## TLS 策略（scripts/box_dav.sh 已实现，不静默降级）
 
 | 配置 | 行为 |

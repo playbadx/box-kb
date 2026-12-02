@@ -1,20 +1,20 @@
 {
-  "_comment": "复制为 runtime.local.json（.gitignore 已忽略），按本设备实际通道填写；BOX 身份与安全规则不可覆盖",
-  "channel": "webdav_lan | webdav_remote | filesystem | dropbox 四选一",
-  "webdav_example": {
-    "base_url": "https://<你的端点>/<dav路径>/box",
-    "user": "<账号>",
-    "keychain_service": "<本机钥匙串服务名>",
-    "keychain_account": "<账号名>"
+  "_comment": "复制为 runtime.local.json（.gitignore 已忽略，不提交）。结构与脚本读取字段完全一致，填好即用。filesystem/dropbox 通道无需本配置与脚本。BOX 身份与安全规则不可覆盖。",
+  "access": {
+    "webdav": {
+      "base_url": "https://<你的端点>/<dav路径>/box",
+      "user": "<账号>",
+      "keychain_service": "<本机钥匙串服务名>",
+      "keychain_account": "<账号名>"
+    },
+    "fallback_local": {
+      "path": "<可选：本地 Dropbox 挂载>/box/"
+    }
   },
-  "filesystem_example": {
-    "path": "/vol2/@team/work/box"
-  },
-  "dropbox_example": {
-    "path": "<本地Dropbox挂载>/box/"
-  },
-  "env_examples": {
-    "BOX_CA_CERT": "/path/to/ca.pem",
-    "BOX_ALLOW_INSECURE": "1（仅内网端点，公网禁用）"
+  "_channel_examples": {
+    "webdav_lan": "https://<NAS内网IP>:5006/团队文件-work/box（自签证书：BOX_CA_CERT 或内网 BOX_ALLOW_INSECURE=1）",
+    "webdav_remote": "https://<fnOS远程域名>/<dav路径>/box（正式证书，正常校验）",
+    "filesystem": "直接读 /vol2/@team/work/box，无需本配置",
+    "dropbox": "Dropbox 连接器或本地挂载，无需本配置"
   }
 }

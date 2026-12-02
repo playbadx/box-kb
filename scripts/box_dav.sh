@@ -66,10 +66,12 @@ if [ -n "${BOX_CA_CERT:-}" ]; then
   TLS_ARGS=(--cacert "$BOX_CA_CERT")
 elif [ "${BOX_ALLOW_INSECURE:-0}" = "1" ]; then
   HOST=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.urlparse(sys.argv[1]).hostname or "")' "$BASE")
-  case "$HOST" in
-    192.168.*|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.2[0-9].*|172.3[01].*) TLS_ARGS=(-k) ;;
-    *) echo "BOX_ALLOW_INSECURE 仅限内网端点，拒绝用于: $HOST" >&2; exit 1 ;;
-  esac
+  python3 - "$HOST" <<'PYEOF' || { echo "BOX_ALLOW_INSECURE 仅限内网 IP 端点，拒绝用于: $HOST" >&2; exit 1; }
+import sys,ipaddress
+try: sys.exit(0 if ipaddress.ip_address(sys.argv[1]).is_private else 1)
+except ValueError: sys.exit(1)
+PYEOF
+  TLS_ARGS=(-k)
 fi
 
 curl_dav() { # 统一入口：证书失败不静默降级
@@ -85,6 +87,50 @@ curl_dav() { # 统一入口：证书失败不静默降级
 
 enc() { python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$1"; }
 url() { echo "${BASE}/$(enc "${1:-}")"; }
+
+# --- 安全边界 ---
+# HTTPS 强制
+python3 -c 'import sys,urllib.parse;u=urllib.parse.urlparse(sys.argv[1]);sys.exit(0 if u.scheme=="https" else 1)' "$BASE" \
+  || { echo "端点必须 HTTPS: $BASE" >&2; exit 1; }
+
+check_path() { # 相对路径校验：禁越界/绝对路径/URL/根目录
+  python3 - "$1" <<'PYEOF'
+import sys
+p=sys.argv[1]
+bad = (not p) or p.startswith('/') or '://' in p or '..' in p.split('/') or p.strip('/')=='' or '\\' in p
+sys.exit(1 if bad else 0)
+PYEOF
+}
+guard_path() { check_path "$1" || { echo "非法路径（越界/绝对/URL/空）: $1" >&2; exit 1; }; }
+guard_protected() { # 受保护文件：普通写入/删除拒绝
+  case "$(python3 -c 'import sys;print(sys.argv[1].strip("/"))' "$1")" in
+    BOX-ID.json|README.md|STORAGE-RULES.md)
+      [ "${BOX_ALLOW_PROTECTED:-0}" = "1" ] || { echo "受保护文件: $1（核心规则改动须用户确认后置 BOX_ALLOW_PROTECTED=1）" >&2; exit 1; } ;;
+  esac
+}
+http_check() { # http_check <操作> <状态码>；非预期状态即失败退出
+  python3 - "$1" "$2" <<'PYEOF'
+import sys
+op,code=sys.argv[1],int(sys.argv[2])
+ok={'put':(200,201,204),'get':(200,),'mkdir':(201,),'mv':(201,204),'del':(204,200),'propfind':(207,),'head':(200,207)}
+if code not in ok.get(op,(200,)):
+    print(f"HTTP 失败: {op} 返回 {code}（预期 {ok.get(op)}），操作未成功，停止后续步骤",file=sys.stderr)
+    sys.exit(1)
+PYEOF
+}
+verify_box() { # 写入前强制身份校验
+  local body code
+  body=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -w '\n%{http_code}' "$(url BOX-ID.json)")
+  code=$(printf '%s' "$body" | tail -1)
+  [ "$code" = "200" ] || { echo "BOX 身份校验失败: BOX-ID.json HTTP ${code}，拒绝写入" >&2; exit 1; }
+  printf '%s' "$body" | sed '$d' | python3 -c '
+import sys,json
+try: d=json.load(sys.stdin)
+except Exception: print("BOX-ID.json 非法 JSON，拒绝写入",file=sys.stderr); sys.exit(1)
+if d.get("box")!="BOX-MULTI-AGENT-SHARED-KB":
+    print("BOX 身份不匹配: "+str(d.get("box"))+"，拒绝写入",file=sys.stderr); sys.exit(1)
+' || exit 1
+}
 
 case "${1:-}" in
   cred-check)
@@ -103,7 +149,10 @@ PASS=$(security find-generic-password -s "$KC_SERVICE" -a "$KC_ACCOUNT" -w 2>/de
 case "${1:-}" in
   ls)
     shift; P="${1:-}"
-    curl_dav -X PROPFIND -H "Depth: 1" "$(url "$P")" | python3 -c '
+    [ -z "$P" ] || guard_path "$P"
+    BODY=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -X PROPFIND -H "Depth: 1" -w '\n%{http_code}' "$(url "$P")")
+    CODE=$(printf '%s' "$BODY" | tail -1); http_check propfind "$CODE"
+    printf '%s' "$BODY" | sed '$d' | python3 -c '
 import sys,re,urllib.parse
 s=sys.stdin.read()
 self_path=sys.argv[1].strip("/")
@@ -118,28 +167,41 @@ for h,b in re.findall(r"<D:href>([^<]+)</D:href>(.*?)</D:response>",s,re.S):
 ' "$P" "$BASE"
     ;;
   get)
-    shift; R="$1"; L="${2:--}"
-    if [ "$L" = "-" ]; then curl_dav "$(url "$R")"
-    else curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -o "$L" "$(url "$R")" -w "GET %{http_code} %{size_download}B\n"; fi
+    shift; R="$1"; L="${2:--}"; guard_path "$R"
+    if [ "$L" = "-" ]; then
+      BODY=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -w '\n%{http_code}' "$(url "$R")")
+      CODE=$(printf '%s' "$BODY" | tail -1); http_check get "$CODE"
+      printf '%s\n' "$BODY" | sed '$d'
+    else
+      CODE=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -o "$L" -w '%{http_code}' "$(url "$R")")
+      http_check get "$CODE"; echo "GET $CODE $(wc -c < "$L" | tr -d ' ')B"
+    fi
     ;;
   put)
-    shift; L="$1"; R="$2"
+    shift; L="$1"; R="$2"; guard_path "$R"; guard_protected "$R"; verify_box
     [ -f "$L" ] || { echo "本地文件不存在: $L" >&2; exit 1; }
-    curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -T "$L" "$(url "$R")" -w "PUT %{http_code} %{size_upload}B\n"
+    CODE=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -T "$L" -o /dev/null -w '%{http_code}' "$(url "$R")")
+    http_check put "$CODE"; echo "PUT $CODE $(wc -c < "$L" | tr -d ' ')B"
     ;;
   mkdir)
-    shift
-    curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -X MKCOL "$(url "$1")" -w "MKCOL %{http_code}\n"
+    shift; guard_path "$1"
+    CODE=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -X MKCOL -o /dev/null -w '%{http_code}' "$(url "$1")")
+    http_check mkdir "$CODE"; echo "MKCOL $CODE"
     ;;
   mv)
-    shift
-    curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -X MOVE -H "Destination: $(url "$2")" -H "Overwrite: F" "$(url "$1")" -w "MOVE %{http_code}\n"
+    shift; guard_path "$1"; guard_path "$2"; guard_protected "$1"; verify_box
+    CODE=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -X MOVE -H "Destination: $(url "$2")" -H "Overwrite: F" -o /dev/null -w '%{http_code}' "$(url "$1")")
+    http_check mv "$CODE"; echo "MOVE $CODE"
     ;;
   del)
-    shift
-    curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -X DELETE "$(url "$1")" -w "DELETE %{http_code}\n"
+    shift; guard_path "$1"; guard_protected "$1"
+    [ "${BOX_ALLOW_DELETE:-0}" = "1" ] || { echo "del 是永久删除，须当次授权（BOX_ALLOW_DELETE=1）；常规更新请用 mv 移入 _archive/recycle/" >&2; exit 1; }
+    verify_box
+    CODE=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -X DELETE -o /dev/null -w '%{http_code}' "$(url "$1")")
+    http_check del "$CODE"; echo "DELETE $CODE"
     ;;
   id)
+    verify_box
     BODY=$(curl_dav "$(url BOX-ID.json)") || exit $?
     printf '%s' "$BODY" | python3 -c 'import sys,json;d=json.load(sys.stdin);print("box =",d.get("box"),"| version =",d.get("box_version"))'
     ;;

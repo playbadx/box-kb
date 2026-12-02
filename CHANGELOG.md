@@ -1,5 +1,15 @@
 # CHANGELOG — box-kb skill
 
+## 1.3.0 (2026-12-03)
+
+收敛修复（ChatGPT 二轮审查 + wb 实测确认，用户授权范围）：
+- **脚本安全**：全操作 HTTP 状态码校验（失败即停，MOVE 失败不继续替换）；put/mv/del 前强制 BOX 身份校验（JSON 有效 + box 字段匹配，否则拒写）；路径防护（禁 ../越界/绝对路径/URL/空/根目录）；BOX-ID.json/README/STORAGE-RULES 受保护（须 BOX_ALLOW_PROTECTED=1）；del 须 BOX_ALLOW_DELETE=1 当次授权；端点强制 HTTPS；insecure 内网判定改 ipaddress.is_private（不再字符串前缀）。
+- **配置一致性**：runtime.local.example.json 结构与脚本读取字段完全一致（access.webdav.*），复制填值即用。
+- **残留清理**：runtime.json 删 install 旧口径（pull --ff-only）；MAINTENANCE 安装教程收缩为 box 分发入口指针；output-contract bisync 措辞与 verification 对齐。
+- **主流程收敛**：SKILL.md 以七步存放流程为主（判断→分类→查重→命名→存放→核验→反馈），WebDAV 接入下沉 device-porting.md；write-lifecycle 增存放决策表（相同文件→相同决策）。
+- **INDEX 轻量交接**：其他 Agent 新增权威知识后在 box/inbox/INDEX-待登记.md 追加行，wb 消费更新 INDEX；不建新服务。
+- 实测验收：正常读写/mv/del、404 拒绝、越界拒绝、受保护拒绝、无授权 del 拒绝、HTTP 端点拒绝、错误身份端点拒写，全部通过。
+
 ## 1.2.2 (2026-12-03)
 
 - 分发入口更名迁移（用户指示：README.md 放在 skills/ 目录会让人误以为 skill 装在该目录）：box 内改为 `box/resources/box-kb-skill安装指引.md`，skills/ 文件夹取消（standard-project-skill 历史内容移入 _archive/removed-resources-skills-20261203/，未删除）。skill 内所有引用同步。
