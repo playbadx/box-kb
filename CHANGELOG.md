@@ -1,5 +1,12 @@
 # CHANGELOG — box-kb skill
 
+## 1.2.1 (2026-12-03)
+
+定位澄清（用户定稿）：**skill = 文件存放管理员**，职责是统一多 Agent 存放规范，不靠各 Agent 猜测；**分发入口只在 box**（resources/skills/README.md），skill 内部不写"去哪装 skill"。
+- SKILL.md 标题/description 改为存放管理员定位，加分发入口指针。
+- device-porting.md 移除"复制到 skills 目录"安装步骤，聚焦装好后的通道接入。
+- README.md 安装段收缩为定位说明+box 分发入口指针（面向维护者）。
+
 ## 1.2.0 (2026-12-03)
 
 通用性迭代（用户指示："skill 要考虑通用性，而不是只为 wb 一个人服务"；"box 里不要写连接方式和强制要求"）：

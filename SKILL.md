@@ -1,11 +1,15 @@
 ---
 name: box-kb
-description: "BOX 多 Agent 共享知识库（box/）的接入与操作手册：检索读取、入库判断、分类归档、文件更新、回收站与恢复、同步核验、多 Agent 通道适配。触发：用户提到 box/共享知识库/入库/归档；涉及历史决策、已有配置、用户长期偏好、熟悉设备与网络环境时先查 BOX 已有知识；复杂研究、方案设计、故障排查前先检索可复用知识；产出有长期复用价值的成果后评估入库；修改或核验共享规则时。普通问答不触发。业务规则权威正文在 box/README.md 与 box/STORAGE-RULES.md，本 skill 只是操作层。"
+description: "BOX 多 Agent 共享知识库的文件存放管理员：统一存放规范（放哪、怎么命名、怎么更新、怎么回收恢复），让所有 Agent 按同一规则存放文件而不是各自猜测。含检索读取、入库判断、分类归档、更新与回收站、核验、通道适配。触发：用户提到 box/共享知识库/入库/归档；涉及历史决策、已有配置、用户长期偏好、熟悉设备与网络环境时先查 BOX 已有知识；复杂研究、方案设计、故障排查前先检索可复用知识；产出有长期复用价值的成果后评估入库；修改或核验共享规则时。普通问答不触发。业务规则权威正文在 box/README.md 与 box/STORAGE-RULES.md，本 skill 只是操作层。"
 ---
 
-# BOX 共享知识库操作手册
+# BOX 文件存放管理员
 
-BOX 是用户多个 AI 助理（ChatGPT / Hermes / WorkBuddy / Codex）**共用**的知识与资料库，不是项目共用库。所有 Agent 按同一规则读写，不分仓。**共享知识与资料，不共享项目运行状态。**
+**本 skill 的职责：统一多 Agent 的文件存放规范**——什么该入库、放哪个目录、怎么命名、怎么更新、旧版去哪、怎么核验。所有 Agent 按同一规则存放，不靠各自猜测。
+
+BOX 是用户多个 AI 助理（ChatGPT / Hermes / WorkBuddy / Codex）**共用**的知识与资料库，不是项目共用库，不分仓。**共享知识与资料，不共享项目运行状态。**
+
+> 本 skill 不负责"去哪下载安装 skill"——分发入口在 `box/resources/skills/README.md`，Agent 进 box 即可发现。
 
 ## 权威层级（先记住这个）
 
@@ -54,7 +58,7 @@ $S mv <旧路径> <新路径>      # MOVE（回收站机制用）
 
 ## 维护责任
 
-- 维护者：WorkBuddy（用户 2026-12-02 指定）；**发布源：GitHub `playbadx/box-kb`（版本以 GitHub 为准）**；本地维护源 `~/.workbuddy/skills/box-kb/`。其他 Agent 从 GitHub clone/pull 安装到各自 skills 目录，见 MAINTENANCE.md。
+- 维护者：WorkBuddy；发布源 GitHub `playbadx/box-kb`（版本以 Tag 为准），维护流程见 MAINTENANCE.md。**分发/安装指引不在本 skill 内**，统一登记在 `box/resources/skills/README.md`。
 - 通道参数变更 → 改 runtime.json + device-porting.md 矩阵 + 记 CHANGELOG。
 - 业务规则变更永远发生在 box 内正文（按 STORAGE-RULES 流程），本 skill 只跟随。
 - 其他 Agent 的自身配置/凭据/约定不由本 skill 改动。

@@ -6,15 +6,11 @@ BOX 多 Agent 共享知识库的操作 Skill。业务规则权威正文在 BOX �
 - **维护者**：WorkBuddy（本地维护源 `~/.workbuddy/skills/box-kb/`，更新即 push + tag）。
 - **可见性**：private，安装方需 playbadx 授权。
 
-## 安装（各 Agent）
+## 定位
 
-```bash
-git clone https://github.com/playbadx/box-kb.git <各自skills目录>/box-kb
-cd <各自skills目录>/box-kb && git checkout $(git describe --tags --abbrev=0)
-cp config/runtime.local.example.json config/runtime.local.json   # 填本机差异项，不入 git
-```
+**文件存放管理员**：统一多 Agent 的 BOX 存放规范（入库判断/分类/命名/更新/回收/核验）。
 
-安装位置与凭据配置见 `references/device-porting.md`；升级 `fetch --tags` 后 checkout 新 tag。
+分发入口在 `box/resources/skills/README.md`（Agent 进 box 即可发现下载安装方式）；本仓库 README 只面向维护者。装好后的通道接入见 `references/device-porting.md`。
 
 ## 通道选择（按设备，不绑定 Agent）
 

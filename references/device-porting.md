@@ -28,14 +28,15 @@
 - ChatGPT 走 Dropbox 链路，写入经 bisync 回流，**最坏 4 分钟延迟**；其他 Agent 读 ChatGPT 刚写的内容时注意时效。
 - Dropbox 官方远程 MCP 仅对预登记客户端开放（Claude Code/Cursor/Codex 等），WorkBuddy 不可用。
 
-## 移植到新设备 / 新 Agent 的步骤
+## 新设备 / 新 Agent 接入步骤（装好本 skill 之后）
 
-1. 复制本 skill 目录到目标平台的 skills 目录（wb 用户级为 `~/.workbuddy/skills/`）。
-2. **选通道**：按设备环境四选一（filesystem / webdav_lan / webdav_remote / dropbox）。文件系统与 Dropbox 通道**无需任何脚本**，直接读写即可。
-3. WebDAV 通道：复制 `config/runtime.local.example.json` 为 `config/runtime.local.json`（.gitignore 已忽略，**不提交**），填 base_url、账号、凭据服务名。**不要改被 git 跟踪的 runtime.json**。加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖。
-4. 在目标平台密钥机制中存入凭据（账号/密码向用户索取，不写入任何文件）。
-5. 验证（任何通道同样三步）：读 `BOX-ID.json` 核验身份 → 列根目录 → 读回 `README.md`。WebDAV 通道可用 `scripts/box_dav.sh id/ls/get`；其他通道用各自原生文件工具。
-6. 无 bash 的平台：按 local 配置用任意 HTTP 客户端 PROPFIND/GET/PUT（注意中文路径 URL 编码）；或直接用 filesystem/dropbox 通道。
+> 下载安装方式见 `box/resources/skills/README.md`（分发入口在 box，不在本 skill）。以下只讲接入配置。
+
+1. **选通道**：按设备环境四选一（filesystem / webdav_lan / webdav_remote / dropbox）。文件系统与 Dropbox 通道**无需任何脚本**，直接读写即可。
+2. WebDAV 通道：复制 `config/runtime.local.example.json` 为 `config/runtime.local.json`（.gitignore 已忽略，**不提交**），填 base_url、账号、凭据服务名。**不要改被 git 跟踪的 runtime.json**。加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖。
+3. 在目标平台密钥机制中存入凭据（账号/密码向用户索取，不写入任何文件）。
+4. 验证（任何通道同样三步）：读 `BOX-ID.json` 核验身份 → 列根目录 → 读回 `README.md`。WebDAV 通道可用 `scripts/box_dav.sh id/ls/get`；其他通道用各自原生文件工具。
+5. 无 bash 的平台：按 local 配置用任意 HTTP 客户端 PROPFIND/GET/PUT（注意中文路径 URL 编码）；或直接用 filesystem/dropbox 通道。
 
 ## TLS 策略（scripts/box_dav.sh 已实现，不静默降级）
 
