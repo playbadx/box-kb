@@ -1,5 +1,9 @@
 # CHANGELOG — box-kb skill
 
+## 1.2.2 (2026-12-03)
+
+- 分发入口更名迁移（用户指示：README.md 放在 skills/ 目录会让人误以为 skill 装在该目录）：box 内改为 `box/resources/box-kb-skill安装指引.md`，skills/ 文件夹取消（standard-project-skill 历史内容移入 _archive/removed-resources-skills-20261203/，未删除）。skill 内所有引用同步。
+
 ## 1.2.1 (2026-12-03)
 
 定位澄清（用户定稿）：**skill = 文件存放管理员**，职责是统一多 Agent 存放规范，不靠各 Agent 猜测；**分发入口只在 box**（resources/skills/README.md），skill 内部不写"去哪装 skill"。

@@ -9,7 +9,7 @@ description: "BOX 多 Agent 共享知识库的文件存放管理员：统一存�
 
 BOX 是用户多个 AI 助理（ChatGPT / Hermes / WorkBuddy / Codex）**共用**的知识与资料库，不是项目共用库，不分仓。**共享知识与资料，不共享项目运行状态。**
 
-> 本 skill 不负责"去哪下载安装 skill"——分发入口在 `box/resources/skills/README.md`，Agent 进 box 即可发现。
+> 本 skill 不负责"去哪下载安装 skill"——分发入口在 `box/resources/box-kb-skill安装指引.md`，Agent 进 box 即可发现。
 
 ## 权威层级（先记住这个）
 
@@ -58,7 +58,7 @@ $S mv <旧路径> <新路径>      # MOVE（回收站机制用）
 
 ## 维护责任
 
-- 维护者：WorkBuddy；发布源 GitHub `playbadx/box-kb`（版本以 Tag 为准），维护流程见 MAINTENANCE.md。**分发/安装指引不在本 skill 内**，统一登记在 `box/resources/skills/README.md`。
+- 维护者：WorkBuddy；发布源 GitHub `playbadx/box-kb`（版本以 Tag 为准），维护流程见 MAINTENANCE.md。**分发/安装指引不在本 skill 内**，统一登记在 `box/resources/box-kb-skill安装指引.md`。
 - 通道参数变更 → 改 runtime.json + device-porting.md 矩阵 + 记 CHANGELOG。
 - 业务规则变更永远发生在 box 内正文（按 STORAGE-RULES 流程），本 skill 只跟随。
 - 其他 Agent 的自身配置/凭据/约定不由本 skill 改动。

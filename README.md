@@ -10,7 +10,7 @@ BOX 多 Agent 共享知识库的操作 Skill。业务规则权威正文在 BOX �
 
 **文件存放管理员**：统一多 Agent 的 BOX 存放规范（入库判断/分类/命名/更新/回收/核验）。
 
-分发入口在 `box/resources/skills/README.md`（Agent 进 box 即可发现下载安装方式）；本仓库 README 只面向维护者。装好后的通道接入见 `references/device-porting.md`。
+分发入口在 `box/resources/box-kb-skill安装指引.md`（Agent 进 box 即可发现下载安装方式）；本仓库 README 只面向维护者。装好后的通道接入见 `references/device-porting.md`。
 
 ## 通道选择（按设备，不绑定 Agent）
 
