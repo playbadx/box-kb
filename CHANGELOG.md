@@ -1,5 +1,17 @@
 # CHANGELOG — box-kb skill
 
+## 1.5.2 (2026-12-03)
+
+命名口径统一 + 消除与 BOX v3.2「原位覆盖」决策的残留冲突（配套 BOX v3.5）：
+
+- **命名口径**：全库 `WorkBuddy` / 大写 `WB` 指代执行体处改为 `workbuddy` / `wb`（7 文件）；官方目录与产品标识（`~/.workbuddy/`、`WorkBuddy.app`、Dropbox 官方 MCP 说明中的产品名等）保持原样。
+- **更新流程去矛盾**：`write-lifecycle.md` 第 3 节第 4 条原写「否则走第 4 节回收站机制」，与第 4 节已停用的声明冲突，改为「一律原位覆盖；失败或并发冲突时停止并报告」。
+- **历史机制路径纠正**：已停用段落里的示例路径由 `box/_archive/recycle/...` 改为现存的 `box/box-old/recycle/...`，避免读者按不存在的路径操作。
+- **SKILL.md 表述**：description 与导航表的「回收站」改为「原位更新与历史恢复」；runtime.json 说明同步。
+- **脚本与模板**：`box_dav.sh` 的 `del` 提示由「请用 mv 移入 _archive/recycle/」改为「请用 put 原位覆盖」，注释同步；`output-contract.md` 回退字段改为「Dropbox 版本历史 / box-old 存量批次」。
+- **配置**：`runtime.json` 的 `recycle` 键改名 `history_archive`（语义准确，无脚本依赖）；`skill_version` 1.4.2 → 1.5.2、`box_version_seen` v3.1 → v3.4→v3.5 对齐实际。
+- **MAINTENANCE.md**：核验清单补两条——版本号一致性、命名口径核查。
+
 ## 1.5.1 (2026-12-03)
 
 v1.5.0 的补充清理（用户要求「修改文件中所有的历史描述，但身份口径不变，只是运行区方便理解」）：

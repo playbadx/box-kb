@@ -1,12 +1,12 @@
 {
-  "skill_version": "1.4.2",
+  "skill_version": "1.5.2",
   "skill_name": "box-kb",
   "updated": "2026-12-03",
-  "maintainer": "WorkBuddy",
+  "maintainer": "workbuddy",
   "box_identity": {
     "id_file": "BOX-ID.json",
     "box_field": "BOX-MULTI-AGENT-SHARED-KB",
-    "box_version_seen": "v3.1",
+    "box_version_seen": "v3.5",
     "canonical_path_prefix": "box/",
     "entries": {
       "readme": "box/README.md",
@@ -37,7 +37,7 @@
     },
     "helper_script": "scripts/box_dav.sh（可选工具，仅 WebDAV 通道需要；文件系统/Dropbox 通道无需）",
     "tls": "WebDAV 通道适用：默认正常证书校验；自签证书配 BOX_CA_CERT；BOX_ALLOW_INSECURE=1 仅限内网 IP；不静默降级",
-    "conditional_write": "2026-12-02 实测：飞牛 WebDAV 忽略 If-Match，条件写入不可用；核心规则/INDEX 更新统一由 WorkBuddy 串行执行"
+    "conditional_write": "2026-12-02 实测：飞牛 WebDAV 忽略 If-Match，条件写入不可用；核心规则/INDEX 更新统一由 workbuddy 串行执行"
   },
   "sync": {
     "mechanism": "NAS rclone bisync ↔ Dropbox",
@@ -51,10 +51,6 @@
     ],
     "note": "Dropbox bisync 链路参数，仅影响走 Dropbox 的通道；WebDAV/文件系统同源即时可读"
   },
-  "recycle": {
-    "path_pattern": "box/box-old/（原 _archive，2026-12-03 用户更名；只读历史，停止新增）",
-    "rule": "更新原位覆盖；box-old 不删不清；历史靠 Dropbox 版本历史+用户整库备份（待建）"
-  },
   "authority": "本文件只是接入参数；业务规则权威正文永远是 box/README.md 与 box/STORAGE-RULES.md",
   "release": {
     "github_repo": "playbadx/box-kb",
@@ -64,5 +60,9 @@
     "distribution_entry": "box/box-kb-skill安装指引.md（box 根目录，安装说明唯一入口）"
   },
   "local_override": "config/runtime.local.json（git 忽略，不发布）；加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖",
-  "positioning": "文件存放管理员：统一多 Agent BOX 存放规范；分发入口在 box/box-kb-skill安装指引.md（根目录），不在本 skill"
+  "positioning": "文件存放管理员：统一多 Agent BOX 存放规范；分发入口在 box/box-kb-skill安装指引.md（根目录），不在本 skill",
+  "history_archive": {
+    "path_pattern": "box/box-old/（原 _archive，2026-12-03 用户更名；只读历史存量，停止新增）",
+    "rule": "更新原位覆盖；box-old 不删不清；历史靠 Dropbox 版本历史+用户整库备份（待建）"
+  }
 }

@@ -9,7 +9,8 @@
 #   box_dav.sh put <本地文件> <远程路径> # 上传（普通覆盖，见下方并发说明）
 #   box_dav.sh mkdir <远程路径>
 #   box_dav.sh mv <远程旧路径> <远程新路径>  # MOVE，目标存在则失败（Overwrite: F）
-#   box_dav.sh del <远程路径>            # 直接删除；按 BOX 规则应先移旧版入 _archive/recycle/
+#   box_dav.sh del <远程路径>            # 永久删除，须用户当次明确授权（BOX_ALLOW_DELETE=1）
+#                                        # 更新文件一律原位覆盖，不再移旧版入归档；box-old/ 为只读历史存量
 #   box_dav.sh id                       # 验 BOX-ID.json 身份
 #   box_dav.sh cred-check               # 只验证凭据条目存在，不输出密码
 #
@@ -195,7 +196,7 @@ for h,b in re.findall(r"<D:href>([^<]+)</D:href>(.*?)</D:response>",s,re.S):
     ;;
   del)
     shift; guard_path "$1"; guard_protected "$1"
-    [ "${BOX_ALLOW_DELETE:-0}" = "1" ] || { echo "del 是永久删除，须当次授权（BOX_ALLOW_DELETE=1）；常规更新请用 mv 移入 _archive/recycle/" >&2; exit 1; }
+    [ "${BOX_ALLOW_DELETE:-0}" = "1" ] || { echo "del 是永久删除，须当次授权（BOX_ALLOW_DELETE=1）；常规更新请用 put 原位覆盖" >&2; exit 1; }
     verify_box
     CODE=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -X DELETE -o /dev/null -w '%{http_code}' "$(url "$1")")
     http_check del "$CODE"; echo "DELETE $CODE"

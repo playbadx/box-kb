@@ -2,7 +2,7 @@
 
 ## 责任
 
-- **维护者**：WorkBuddy（用户 2026-12-02 指定："让你维护就写全，不只写 wb 对接"）。
+- **维护者**：workbuddy（用户 2026-12-02 指定："让你维护就写全，不只写 wb 对接"）。
 - **维护范围**：本 skill 全部文件，含所有 Agent 的通道适配矩阵（device-porting.md）。
 - **不维护**：box 内业务规则正文（由有权 Agent 按 STORAGE-RULES 更新）；其他 Agent 自身的配置、凭据、约定。
 
@@ -44,9 +44,11 @@
 
 1. runtime.json 可解析（`python3 -m json.tool`）。
 2. `box_dav.sh id` 核验 BOX 身份仍匹配 runtime.json。
-3. 各 reference 与 box 现行正文无冲突（抽查关键规则：4 问、回收站路径、_archive 排除）。
+3. 各 reference 与 box 现行正文无冲突（抽查关键规则：入库 4 问、原位覆盖更新、`box-old/` 排除检索）。
 4. SKILL.md 导航表与实际文件一一对应。
+5. `runtime.json` 的 `skill_version` 与 CHANGELOG 顶部版本一致、`box_version_seen` 与 `box/BOX-ID.json` 的 `box_version` 一致。
+6. 命名口径核查：身份名一律 `workbuddy`、简称 `wb`（全小写）；官方目录与产品标识（`~/.workbuddy/`、`WorkBuddy.app` 等）保持原样。
 
 ## 备份
 
-本 skill 属 wb 程序级资产，随既有备份线走：GMK `/vol3/1001/ugreen/backup/agent-backup/buddy/`（完整备份含 skills）；EVO `/evoai/buddy/` 可存关键配置副本。不新建备份机制。
+本 skill 属 wb 程序级资产，随既有备份线走：GMK `/vol3/1001/ugreen/backup/agent-backup/workbuddy/`（完整备份含 skills）；EVO `/evoai/workbuddy/` 可存关键配置副本。不新建备份机制。

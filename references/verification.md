@@ -35,7 +35,7 @@
 - 列版本：`POST api.dropboxapi.com/2/files/list_revisions`，body `{"path":"/box/xx","mode":"path","limit":50}`。
 - 取旧版：`GET content.dropboxapi.com/2/files/download`，头 `Dropbox-API-Arg: {"path":"/box/xx","rev":"..."}`（**path 与 rev 必须同时给**；路径已变则 409）。
 - token 只在 NAS 进程内使用，不落地不输出。小号是 Basic，版本历史仅 30 天。
-- 官方 Dropbox MCP 在 WorkBuddy 不可用（Dropbox 关闭动态客户端注册，截至 2026-12-01 核验）；后续如需接入先重新验证，不要直接加回 mcp.json。
+- 官方 Dropbox MCP 在 workbuddy 不可用（Dropbox 关闭动态客户端注册，截至 2026-12-01 核验）；后续如需接入先重新验证，不要直接加回 mcp.json。
 
 ## 禁止事项
 
@@ -54,6 +54,6 @@
 | **伪造 ETag**（"bogus-etag-000"） | **仍 201 覆盖 → 确认不支持条件写入** |
 
 **结论：该服务端不支持条件写入，脚本不提供此能力、不假装原子。** 并发控制的实际边界：
-1. 核心规则（README/STORAGE-RULES）、INDEX 及关联文件更新**统一由 WorkBuddy 串行执行**。
+1. 核心规则（README/STORAGE-RULES）、INDEX 及关联文件更新**统一由 workbuddy 串行执行**。
 2. 其他 Agent 写入：写前读最新原件与修改时间 → 写后立即读回核验 → 发现内容被他人变更即停止并报告，不覆盖。
 3. 三通道（WebDAV/NAS 直写/Dropbox bisync）之间无法互斥，这是已知限制，不部署分布式锁。

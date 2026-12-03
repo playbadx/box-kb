@@ -26,7 +26,7 @@
 
 - 通道类型与示例见 `config/runtime.json`；**实际端点/凭据/路径写各自 `runtime.local.json`**（公共配置不含任何设备专属值）。
 - ChatGPT 走 Dropbox 链路，写入经 bisync 回流，**最坏 4 分钟延迟**；其他 Agent 读 ChatGPT 刚写的内容时注意时效。
-- Dropbox 官方远程 MCP 仅对预登记客户端开放（Claude Code/Cursor/Codex 等），WorkBuddy 不可用。
+- Dropbox 官方远程 MCP 仅对预登记客户端开放（Claude Code/Cursor/Codex 等），workbuddy 不可用。
 
 ## 新设备 / 新 Agent 接入步骤（装好本 skill 之后）
 
@@ -63,6 +63,6 @@ $S ls / get <路径> / put <本地> <路径> / mkdir / mv <旧> <新>
 
 ## 维护边界
 
-- 本 skill 由 WorkBuddy 维护（用户 2026-12-02 指定），**写全所有 Agent 的对接方式**；但其他 Agent 自身的配置文件/凭据/约定不由 wb 改动。
+- 本 skill 由 workbuddy 维护（用户 2026-12-02 指定），**写全所有 Agent 的对接方式**；但其他 Agent 自身的配置文件/凭据/约定不由 wb 改动。
 - 通道参数变更（端口/路径）时：改公共 runtime.json → 同步本文件矩阵 → 记 CHANGELOG；设备专属值只进各自 runtime.local.json。
 - 业务规则变更永远发生在 box 内正文，由有权 Agent 按 STORAGE-RULES 更新，本 skill 只跟随不复制。
