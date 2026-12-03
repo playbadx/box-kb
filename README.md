@@ -1,6 +1,6 @@
 # box-kb
 
-BOX 多 Agent 共享知识库的操作 Skill。业务规则权威正文在 BOX 内（`box/README.md`、`box/STORAGE-RULES.md`），本仓库是操作层：检索、入库判断、更新与回收站、核验、多 Agent 通道适配。
+BOX 多 Agent 与多项目共享知识库的操作 Skill。业务规则权威正文在 BOX 内（`box/README.md`、`box/STORAGE-RULES.md`），本仓库是操作层：检索、入库判断、更新与回收站、核验、多 Agent 通道适配。项目以引用方式使用 BOX，存放职责仍由各助理承担。
 
 - **唯一发布源**：本仓库，正式版本以 **Tag** 为准（main 是维护工作面）。
 - **维护者**：WorkBuddy（本地维护源 `~/.workbuddy/skills/box-kb/`，更新即 push + tag）。
