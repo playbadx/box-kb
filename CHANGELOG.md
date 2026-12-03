@@ -1,5 +1,9 @@
 # CHANGELOG — box-kb skill
 
+## 1.4.2 (2026-12-03)
+
+- box 历史目录更名同步（用户手动 _archive→box-old，选 A 上调 bisync 阈值三端同步）：skill 内全部活跃表述改为 box-old；_archive 名称弃用不得再创建；BOX 核心规则同步升 v3.3。
+
 ## 1.4.1 (2026-12-03)
 
 - 分发入口移至 box 根目录（用户指示：首页可见，不嵌套子目录）：`box/box-kb-skill安装指引.md`。skill 内全部引用同步。

@@ -27,7 +27,7 @@
 | WebDAV 全部超时 | 5006 服务或网络 | 先 `curl -sk -m 5 https://192.168.20.176:5006/` 探活；再查 NAS；降级本地 Dropbox 只读 |
 | 读到 `*.conflict` 文件 | bisync 冲突保留较新者、旧者改名 | 报告用户，不擅自删除任何一侧 |
 | 本地 Dropbox 看不到 box 以外内容 | 正常：小号只能看到被共享的 box/ | 不是故障 |
-| 文件"消失" | 先查 Dropbox 版本历史/回收站，再查存量 `_archive/recycle/` 与 `.box-team-archive/`、`_bisync-archive` | 确认被覆盖/回收而非丢失；恢复走 write-lifecycle.md 第 5 节 |
+| 文件"消失" | 先查 Dropbox 版本历史/回收站，再查 `box-old/recycle/` 存量批次与 `.box-team-archive/`、`_bisync-archive` | 确认被覆盖/回收而非丢失；恢复走 write-lifecycle.md 第 5 节 |
 | 凭据失效 | 钥匙串条目被改 | `scripts/box_dav.sh cred-check`（只判存在性，**不输出密码**）；失效请用户更新，不明文落盘。禁止用 `-w` 做存在性检查——那会把明文密码打进工具结果与会话历史 |
 
 ## 版本历史（Dropbox 侧，需 NAS rclone token）

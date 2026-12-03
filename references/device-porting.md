@@ -6,7 +6,7 @@
 
 1. 先验 `BOX-ID.json` 的 `box == BOX-MULTI-AGENT-SHARED-KB`，再读 README。
 2. 引用路径一律 `box/...`，不写死挂载前缀。
-3. 写入过 4 问；更新走回收站机制；`_archive/` 默认排除。
+3. 写入过 4 问；更新原位覆盖；`box-old/`（历史档案）默认排除。
 4. 凭据不落明文；各 Agent 用各自平台的密钥机制存 WebDAV 凭据。
 
 ## 各 Agent 通道矩阵
