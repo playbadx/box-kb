@@ -6,10 +6,10 @@
 2. **读总入口**：`box/README.md`（定位、边界、目录结构）。
 3. **读存放规则**：`box/STORAGE-RULES.md`（命名、更新、核验规则）——写入前必读，只读检索可跳过。
 4. **找内容**：从 `box/knowledge/INDEX.md`（知识发现入口，含权威正文和来源线索）定位目标文件；INDEX 未覆盖时按目录结构浏览：
-   - `knowledge/`：rules（通用准则）/ ai / tech / market / design
-   - `research/`：ai / tech / market / business / design / general
-   - `resources/`：原始参考资料、素材、模板、可复用 Skill
-   - `outputs/`：可独立复用的有效成果
+   - `knowledge/`：rules（通用准则）/ ai / tech / market（crypto|stocks|macro）/ design / general
+   - `research/`：ai / tech / market（crypto|stocks|macro）/ business / design / general
+   - `resources/`：crypto（wallet|meme|airdrop|defi）/ stocks / macro / ai / design / general / standard-project
+   - `outputs/`：design / {板块}
    - `inbox/`：未分类待归档资料
 5. **取文件**：用本设备通道读取相对路径，如 `knowledge/INDEX.md`（WebDAV 通道可用 `scripts/box_dav.sh get`；文件系统/Dropbox 直接读）。
 

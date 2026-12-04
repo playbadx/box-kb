@@ -6,7 +6,7 @@
 
 1. 先验 `BOX-ID.json` 的 `box == BOX-MULTI-AGENT-SHARED-KB`，再读 README。
 2. 引用路径一律 `box/...`，不写死挂载前缀。
-3. 写入过 4 问；更新原位覆盖；`box-old/`（历史档案）默认排除。
+3. 写入过 4 问；更新原位覆盖；`box-old/`（历史档案）默认排除，且**不再新增任何内容**。
 4. 凭据不落明文；各 Agent 用各自平台的密钥机制存 WebDAV 凭据。
 
 ## 各 Agent 通道矩阵
@@ -25,7 +25,7 @@
 **外网通道注意**：fnOS 远程 WebDAV 走公网域名，**必须正常 TLS 校验**（fnOS 远程访问有正式证书）；`BOX_ALLOW_INSECURE` 仅限内网 IP，脚本会拒绝公网端点。远程端点地址/端口以用户当次提供为准，不写死在本 skill。
 
 - 通道类型与示例见 `config/runtime.json`；**实际端点/凭据/路径写各自 `runtime.local.json`**（公共配置不含任何设备专属值）。
-- ChatGPT 走 Dropbox 链路，写入经 bisync 回流，**最坏 4 分钟延迟**；其他 Agent 读 ChatGPT 刚写的内容时注意时效。
+- ChatGPT 走 Dropbox 链路，写入经 bisync 回流，**正常约 4 分钟，异常时可能更久**；其他 Agent 读 ChatGPT 刚写的内容时注意时效。
 - Dropbox 官方远程 MCP 仅对预登记客户端开放（Claude Code/Cursor/Codex 等），workbuddy 不可用。
 
 ## 新设备 / 新 Agent 接入步骤（装好本 skill 之后）
@@ -46,10 +46,16 @@ export BOX_ALLOW_INSECURE=1          # 仅内网自签证书；公网端点禁�
 $S cred-check   # 验凭据存在（不输出密码）
 $S id           # 强制身份校验（不匹配即拒绝）
 $S ls / get <路径> / put <本地> <路径> / mkdir / mv <旧> <新>
-# del 须 BOX_ALLOW_DELETE=1（当次授权）；BOX-ID.json/README/STORAGE-RULES 受保护须 BOX_ALLOW_PROTECTED=1
+# del 须 BOX_ALLOW_DELETE=1（当次授权）
+# 受保护：BOX-ID.json / README.md / STORAGE-RULES.md / CHANGELOG.md / knowledge/INDEX.md，以及 box-old/ 全部路径
+#         → 须 BOX_ALLOW_PROTECTED=1 才能写；普通写入、mv 目标、删除均拦截
 ```
 
-安全边界（脚本内置）：HTTP 状态码校验（失败即停，MOVE 失败不继续替换）；写入前强制 BOX 身份校验；路径禁越界/绝对/URL；端点强制 HTTPS；insecure 仅限内网 IP（ipaddress 判定）。
+**账号角色**：`apps` 是默认维护账号（BOX 文件属主，SSH/本地直读用它）；`agent` 是 WebDAV 备用通道，对 `700 apps:Users` 的文件无读权限，`id` 会报 404。**备用通道权限不足不构成阻塞**，切 apps 通道即可，详见 verification.md。
+
+安全边界（脚本内置）：HTTP 状态码校验（失败即停，MOVE 失败不继续替换）；写入前强制 BOX 身份校验（`put`/`mkdir`/`mv`/`del` 均校验）；路径禁越界/绝对/URL；端点强制 HTTPS；insecure 仅限内网 IP（ipaddress 判定）；受保护文件与 `box-old/` 写保护。
+
+**脚本只做传输与安全边界，不做分类判断**：目录层级、板块词表、同义目录、命名合规、内容查重等由 Agent 按 write-lifecycle.md 的写前检查执行。**BOX 是存放区不是运行环境**，不往 BOX 放脚本、不在 BOX 内跑校验程序。
 
 ## TLS 策略（scripts/box_dav.sh 已实现，不静默降级）
 

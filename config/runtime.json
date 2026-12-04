@@ -1,12 +1,12 @@
 {
-  "skill_version": "1.6.0",
+  "skill_version": "1.7.0",
   "skill_name": "box-kb",
   "updated": "2026-12-04",
   "maintainer": "workbuddy",
   "box_identity": {
     "id_file": "BOX-ID.json",
     "box_field": "BOX-MULTI-AGENT-SHARED-KB",
-    "box_version_seen": "v3.6",
+    "box_version_seen": "v3.7",
     "canonical_path_prefix": "box/",
     "entries": {
       "readme": "box/README.md",
@@ -36,6 +36,10 @@
       }
     },
     "helper_script": "scripts/box_dav.sh（可选工具，仅 WebDAV 通道需要；文件系统/Dropbox 通道无需）",
+    "account_roles": {
+      "apps": "默认维护账号：NAS 系统账号，BOX 文件属主（apps:Users）；SSH 直连与本地直读用它",
+      "agent": "备用通道：WebDAV 备份账号；对 700 apps:Users 的文件无读权限（BOX-ID.json 恒 404），权限不足属预期、不构成阻塞"
+    },
     "tls": "WebDAV 通道适用：默认正常证书校验；自签证书配 BOX_CA_CERT；BOX_ALLOW_INSECURE=1 仅限内网 IP；不静默降级",
     "conditional_write": "2026-12-02 实测：飞牛 WebDAV 忽略 If-Match，条件写入不可用；核心规则/INDEX 更新统一由 workbuddy 串行执行"
   },
@@ -61,6 +65,10 @@
   },
   "local_override": "config/runtime.local.json（git 忽略，不发布）；加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖",
   "positioning": "文件存放管理员：统一多 Agent BOX 存放规范；分发入口在 box/box-kb-skill安装指引.md（根目录），不在本 skill",
+  "boundary": {
+    "box_is_not_runtime": "BOX 是存放区，不是运行环境：不在 BOX 内存放或执行脚本、定时任务、服务配置；分类与命名判断由 Agent 按本 skill 流程执行，规则靠正文与指引约束，不靠库内程序校验",
+    "script_scope": "scripts/box_dav.sh 只做 WebDAV 传输与安全边界（路径越界、身份、受保护文件、box-old 写保护），不承担分类校验"
+  },
   "history_archive": {
     "path_pattern": "box/box-old/（原 _archive，2026-12-03 用户更名；只读历史存量，停止新增）",
     "rule": "更新原位覆盖；box-old 不删不清；历史靠 Dropbox 版本历史+用户整库备份（待建）"

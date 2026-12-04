@@ -103,10 +103,14 @@ sys.exit(1 if bad else 0)
 PYEOF
 }
 guard_path() { check_path "$1" || { echo "非法路径（越界/绝对/URL/空）: $1" >&2; exit 1; }; }
-guard_protected() { # 受保护文件：普通写入/删除拒绝
-  case "$(python3 -c 'import sys;print(sys.argv[1].strip("/"))' "$1")" in
-    BOX-ID.json|README.md|STORAGE-RULES.md)
-      [ "${BOX_ALLOW_PROTECTED:-0}" = "1" ] || { echo "受保护文件: $1（核心规则改动须用户确认后置 BOX_ALLOW_PROTECTED=1）" >&2; exit 1; } ;;
+guard_protected() { # 受保护对象：普通写入/移动目标/删除一律拒绝
+  local p
+  p=$(python3 -c 'import sys;print(sys.argv[1].strip("/"))' "$1")
+  case "$p" in
+    box-old|box-old/*)
+      [ "${BOX_ALLOW_PROTECTED:-0}" = "1" ] || { echo "box-old/ 是只读历史档案，禁止写入或移入: $1" >&2; exit 1; } ;;
+    BOX-ID.json|README.md|STORAGE-RULES.md|CHANGELOG.md|knowledge/INDEX.md)
+      [ "${BOX_ALLOW_PROTECTED:-0}" = "1" ] || { echo "受保护文件: $1（核心规则与索引改动须用户确认后置 BOX_ALLOW_PROTECTED=1）" >&2; exit 1; } ;;
   esac
 }
 http_check() { # http_check <操作> <状态码>；非预期状态即失败退出
@@ -185,12 +189,12 @@ for h,b in re.findall(r"<D:href>([^<]+)</D:href>(.*?)</D:response>",s,re.S):
     http_check put "$CODE"; echo "PUT $CODE $(wc -c < "$L" | tr -d ' ')B"
     ;;
   mkdir)
-    shift; guard_path "$1"
+    shift; guard_path "$1"; guard_protected "$1"; verify_box
     CODE=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -X MKCOL -o /dev/null -w '%{http_code}' "$(url "$1")")
     http_check mkdir "$CODE"; echo "MKCOL $CODE"
     ;;
   mv)
-    shift; guard_path "$1"; guard_path "$2"; guard_protected "$1"; verify_box
+    shift; guard_path "$1"; guard_path "$2"; guard_protected "$1"; guard_protected "$2"; verify_box
     CODE=$(curl -s ${TLS_ARGS[@]+"${TLS_ARGS[@]}"} -u "$USER:$PASS" -X MOVE -H "Destination: $(url "$2")" -H "Overwrite: F" -o /dev/null -w '%{http_code}' "$(url "$1")")
     http_check mv "$CODE"; echo "MOVE $CODE"
     ;;
