@@ -55,7 +55,7 @@ $S ls / get <路径> / put <本地> <路径> / mkdir / mv <旧> <新>
 
 安全边界（脚本内置）：HTTP 状态码校验（失败即停，MOVE 失败不继续替换）；写入前强制 BOX 身份校验（`put`/`mkdir`/`mv`/`del` 均校验）；路径禁越界/绝对/URL；端点强制 HTTPS；insecure 仅限内网 IP（ipaddress 判定）；受保护文件与 `box-old/` 写保护。
 
-**脚本只做传输与安全边界，不做分类判断**：目录层级、板块词表、同义目录、命名合规、内容查重等由 Agent 按 write-lifecycle.md 的写前检查执行。**BOX 是存放区不是运行环境**，不往 BOX 放脚本、不在 BOX 内跑校验程序。
+**脚本只做传输与安全边界，不做分类判断**：目录层级、板块词表、同义目录、命名合规、内容查重等由 Agent 按 write-lifecycle.md 的写前检查执行。**BOX 是存放区不是运行环境**：BOX 只存放资料，本 skill 只提供操作指引，实际操作优先用 Agent 自身原生工具；`scripts/box_dav.sh` 是**可选**的 WebDAV 辅助，不作为强制运行依赖，不在其上扩展分类、校验、测试或自动维护能力。
 
 ## TLS 策略（scripts/box_dav.sh 已实现，不静默降级）
 
