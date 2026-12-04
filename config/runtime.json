@@ -1,12 +1,12 @@
 {
-  "skill_version": "1.5.2",
+  "skill_version": "1.6.0",
   "skill_name": "box-kb",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "maintainer": "workbuddy",
   "box_identity": {
     "id_file": "BOX-ID.json",
     "box_field": "BOX-MULTI-AGENT-SHARED-KB",
-    "box_version_seen": "v3.5",
+    "box_version_seen": "v3.6",
     "canonical_path_prefix": "box/",
     "entries": {
       "readme": "box/README.md",
