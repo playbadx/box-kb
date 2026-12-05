@@ -12,9 +12,9 @@
     }
   },
   "_channel_examples": {
-    "webdav_lan": "https://<NAS内网IP>:5006/团队文件-work/box（自签证书：BOX_CA_CERT 或内网 BOX_ALLOW_INSECURE=1）",
+    "webdav_lan": "https://<NAS内网IP>:<端口>/<WebDAV共享路径>/box（自签证书：BOX_CA_CERT 或内网 BOX_ALLOW_INSECURE=1）",
     "webdav_remote": "https://<fnOS远程域名>/<dav路径>/box（正式证书，正常校验）",
-    "filesystem": "直接读 /vol2/@team/work/box，无需本配置",
+    "filesystem": "直接读本机 BOX 挂载路径（以实际挂载为准），无需本配置",
     "dropbox": "Dropbox 连接器或本地挂载，无需本配置"
   }
 }

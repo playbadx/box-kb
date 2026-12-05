@@ -1,12 +1,12 @@
 {
-  "skill_version": "1.7.2",
+  "skill_version": "1.7.3",
   "skill_name": "box-kb",
   "updated": "2026-12-06",
   "maintainer": "workbuddy",
   "box_identity": {
     "id_file": "BOX-ID.json",
     "box_field": "BOX-MULTI-AGENT-SHARED-KB",
-    "box_version_seen": "v3.7.1",
+    "box_version_seen": "v4.0",
     "canonical_path_prefix": "box/",
     "entries": {
       "readme": "box/README.md",
@@ -19,7 +19,7 @@
     "_principle": "通道由各自设备决定，本文件只给通道类型与示例；实际端点/凭据/路径写入 runtime.local.json。BOX 身份与安全规则与通道无关，所有 Agent 一致。",
     "channel_types": {
       "webdav_lan": {
-        "example_base_url": "https://<NAS内网IP>:5006/团队文件-work/box",
+        "example_base_url": "https://<NAS内网IP>:<端口>/<WebDAV共享路径>/box（以 runtime.local.json 实际值为准）",
         "note": "局域网 WebDAV（如飞牛团队文件 5006）；wb 当前用此通道"
       },
       "webdav_remote": {
@@ -27,7 +27,7 @@
         "note": "外网 Agent 可走 fnOS 自带远程 WebDAV 或其他安全隧道；公网端点必须正常 TLS 校验，禁用 insecure"
       },
       "filesystem": {
-        "example_path": "/vol2/@team/work/box",
+        "example_path": "<NAS本机或容器内BOX挂载路径>/box（以实际挂载为准，先验 BOX-ID.json）",
         "note": "NAS 本机或容器内直读（如 Hermes）；零延迟"
       },
       "dropbox": {
@@ -60,7 +60,7 @@
     "github_repo": "playbadx/box-kb",
     "url": "https://github.com/playbadx/box-kb",
     "visibility": "public",
-    "local_maintainer_path": "/Users/her/.workbuddy/skills/box-kb",
+    "local_maintainer_path": "<wb用户级skills目录>/box-kb（维护者本机，git track origin/main）",
     "distribution_entry": "box/box-kb-skill安装指引.md（box 根目录，安装说明唯一入口）"
   },
   "local_override": "config/runtime.local.json（git 忽略，不发布）；加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖",
@@ -72,6 +72,5 @@
   "history_archive": {
     "path_pattern": "box/box-old/（原 _archive，2026-12-03 用户更名；只读历史存量，停止新增）",
     "rule": "更新原位覆盖；box-old 不删不清；历史靠 Dropbox 版本历史+用户整库备份（待建）"
-  },
-  "box_version_seen": "v4.0"
+  }
 }

@@ -1,5 +1,16 @@
 # CHANGELOG — box-kb skill
 
+## 1.7.3 (2026-12-06)
+
+用户明确：skill 指向 BOX 一律 `box/...` 相对路径，不得写死挂载绝对路径（各端挂载名不同）。全量扫描并修正：
+
+- device-porting.md：filesystem 示例去掉真实 NAS 挂载路径，改「本机 BOX 挂载路径（以实际挂载为准，先验 BOX-ID.json）」；webdav_lan 示例去掉真实共享名/端口，改「端点见各自 runtime.local.json」。
+- verification.md：探活示例去掉真实内网 IP:端口，改用 runtime.local.json 实际端点占位。
+- runtime.json：filesystem/webdav_lan 示例路径占位化；`local_maintainer_path` 去个人绝对路径；**修复 box_version_seen 双键漂移**（v1.7.2 误在顶层新增 v4.0 而 box_identity 内仍 v3.7.1，现统一为 box_identity 内单键 v4.0）。
+- runtime.local.example.json：两处示例同步占位化。
+- MAINTENANCE.md：备份段去维护者私有绝对路径（公共仓库脱敏）。
+- 脚本 box_dav.sh 本身无硬编码路径（端点/凭据均读 runtime.local.json），未改动。
+
 ## 1.7.2 (2026-12-06)
 
 配套 BOX STORAGE-RULES v4.0 精简（389 行→137 行，章节重排为 11 节），同步引用与版本标记；纯文案 patch，不改结构与脚本。

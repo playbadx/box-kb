@@ -106,4 +106,4 @@
 
 ## 备份
 
-本 skill 属 wb 程序级资产，随既有备份线走：GMK `/vol3/1001/ugreen/backup/agent-backup/workbuddy/`（完整备份含 skills）；EVO `/evoai/workbuddy/` 可存关键配置副本。不新建备份机制。
+本 skill 属 wb 程序级资产，随 wb 既有备份线走（GMK agent-backup 完整备份含 skills；EVO 可存关键配置副本；具体路径属维护者环境，见 wb 侧记忆，不写入本公共 skill）。不新建备份机制。

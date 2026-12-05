@@ -37,7 +37,7 @@
 | 症状 | 根因 | 处理 |
 |---|---|---|
 | 根目录 ls 正常，子目录 GET 404 / PUT 403 | **先确认用的是不是默认账号**。BOX 文件属主为 `apps`（默认维护账号，与 SSH 直连同一身份）；备用账号 `agent` 对 `700 apps:Users` 的文件**无读写权限**，表现为 GET 404 / PUT 403（2026-12-04 复测：`BOX-ID.json` 对 agent 恒 404）。**这是备用通道的预期限制，不是服务故障，不构成阻塞** | 切到 apps 通道（SSH / NAS 直读 / apps 凭据的 WebDAV）继续；确需 agent 写入时请用户放开该目录组权限。**不要据此断言 BOX 损坏或任务被阻塞** |
-| WebDAV 全部超时 | 5006 服务或网络 | 先 `curl -sk -m 5 https://192.168.20.176:5006/` 探活；再查 NAS；降级本地 Dropbox 只读 |
+| WebDAV 全部超时 | WebDAV 服务或网络 | 先用 `runtime.local.json` 的实际端点探活（如 `curl -sk -m 5 https://<端点>/`）；再查 NAS；降级本地 Dropbox 只读 |
 | 读到 `*.conflict` 文件 | bisync 冲突保留较新者、旧者改名 | 报告用户，不擅自删除任何一侧 |
 | 本地 Dropbox 看不到 box 以外内容 | 正常：小号只能看到被共享的 box/ | 不是故障 |
 | 文件"消失" | 先查 Dropbox 版本历史/回收站，再查 `box-old/recycle/` 存量批次与 `.box-team-archive/`、`_bisync-archive` | 确认被覆盖/回收而非丢失；恢复走 write-lifecycle.md **第 7 节**（恢复流程） |
