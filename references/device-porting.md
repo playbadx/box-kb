@@ -15,7 +15,7 @@
 
 | 通道类型 | 适用场景 | 示例 | 时效 |
 |---|---|---|---|
-| `filesystem` | NAS 本机 / 容器内已挂载 | Hermes 直读本机 BOX 挂载路径（以实际挂载为准，先验 `BOX-ID.json`；引用一律 `box/...`） | 同源即时 |
+| `filesystem` | Agent 所在环境已直挂 BOX | 直读 **Agent 自身接入配置规定的 BOX 目录**（各环境挂载名不同，先验 `BOX-ID.json`；引用一律 `box/...`） | 同源即时 |
 | `webdav_lan` | 局域网内设备 | wb → 局域网 WebDAV（端点见各自 runtime.local.json）+ scripts/box_dav.sh | 同源即时 |
 | `webdav_remote` | **外网设备** | fnOS 自带远程访问 WebDAV，或其他安全隧道 | 同源即时（同一 NAS） |
 | `dropbox` | 云端 Agent / 无 NAS 直连 | ChatGPT Dropbox 连接器；本地 Dropbox 挂载 | bisync 正常约 4 分钟 |

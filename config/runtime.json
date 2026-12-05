@@ -1,5 +1,5 @@
 {
-  "skill_version": "1.7.3",
+  "skill_version": "1.7.4",
   "skill_name": "box-kb",
   "updated": "2026-12-06",
   "maintainer": "workbuddy",
@@ -27,8 +27,8 @@
         "note": "外网 Agent 可走 fnOS 自带远程 WebDAV 或其他安全隧道；公网端点必须正常 TLS 校验，禁用 insecure"
       },
       "filesystem": {
-        "example_path": "<NAS本机或容器内BOX挂载路径>/box（以实际挂载为准，先验 BOX-ID.json）",
-        "note": "NAS 本机或容器内直读（如 Hermes）；零延迟"
+        "example_path": "<Agent 自身环境中已挂载的 BOX 目录>（以各自接入配置为准，先验 BOX-ID.json；引用一律 box/...）",
+        "note": "Agent 所在环境已直挂 BOX 文件系统时直读；零延迟"
       },
       "dropbox": {
         "example_path": "<本地 Dropbox 挂载>/box/",
@@ -60,7 +60,7 @@
     "github_repo": "playbadx/box-kb",
     "url": "https://github.com/playbadx/box-kb",
     "visibility": "public",
-    "local_maintainer_path": "<wb用户级skills目录>/box-kb（维护者本机，git track origin/main）",
+    "local_maintainer_path": "维护者（wb）自身环境的 skills 目录/box-kb（各 Agent 环境不同，以自身配置为准；git track origin/main）",
     "distribution_entry": "box/box-kb-skill安装指引.md（box 根目录，安装说明唯一入口）"
   },
   "local_override": "config/runtime.local.json（git 忽略，不发布）；加载优先级 local > public；BOX 身份与安全规则不可被本地覆盖",

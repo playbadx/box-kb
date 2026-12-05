@@ -1,5 +1,14 @@
 # CHANGELOG — box-kb skill
 
+## 1.7.4 (2026-12-06)
+
+用户纠正：v1.7.3 的占位表述仍绑定特定机器视角（「NAS 本机」「维护者本机」），其他 Agent 无法访问该机器。统一改为 **Agent 自身接入配置规定的 BOX 目录**：
+
+- device-porting.md filesystem 行：改「Agent 所在环境已直挂 BOX → 直读 Agent 自身接入配置规定的 BOX 目录（各环境挂载名不同，先验 BOX-ID.json）」。
+- runtime.json：filesystem example_path 与 note、release.local_maintainer_path 全部去机器绑定，改「Agent/维护者自身环境，以各自配置为准」。
+- runtime.local.example.json、MAINTENANCE.md 本地维护源同步通用化。
+- 原则重申：BOX 定位只认 BOX-ID.json，访问路径由各 Agent 自身接入配置决定，公共 skill 不假定任何具体机器。
+
 ## 1.7.3 (2026-12-06)
 
 用户明确：skill 指向 BOX 一律 `box/...` 相对路径，不得写死挂载绝对路径（各端挂载名不同）。全量扫描并修正：

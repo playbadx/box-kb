@@ -9,7 +9,7 @@
 ## 发布源与安装源（2026-12-02 用户定）
 
 - **唯一发布源：GitHub `playbadx/box-kb`（public，2026-12-05 用户授权转公开）**，https://github.com/playbadx/box-kb 。版本以 GitHub 为准，发布打 tag（vX.Y.Z）。
-- **本地维护源**：`~/.workbuddy/skills/box-kb/`（wb 用户级，即本目录，已 git 化并 track origin/main）。wb 负责在此修改、自检、commit、push、打 tag。
+- **本地维护源**：维护者（wb）自身环境的用户级 skills 目录中的 box-kb（已 git 化并 track origin/main；具体路径属维护者环境，不写入本公共 skill）。wb 负责在此修改、自检、commit、push、打 tag。
 - **其他 Agent 安装/升级**：唯一说明入口在 `box/box-kb-skill安装指引.md`（本 skill 不重复维护安装教程）。版本口径：main = wb 维护工作面；**Tag = 正式发布**；安装副本只 checkout Tag，未打 tag 的提交不视为发布。
 - 副本方不承担维护；发现问题的反馈路径是提 issue 或告知用户，由 wb 在维护源修改后发布。
 
