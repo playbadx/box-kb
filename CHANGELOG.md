@@ -1,5 +1,14 @@
 # CHANGELOG — box-kb skill
 
+## 1.7.2 (2026-12-06)
+
+配套 BOX STORAGE-RULES v4.0 精简（389 行→137 行，章节重排为 11 节），同步引用与版本标记；纯文案 patch，不改结构与脚本。
+
+- write-lifecycle.md：BOX 旧节号引用更新（§3.3→§3 词表例外；§14.1→§10 迁移核验）。
+- runtime.json：`box_version_seen` v3.7.1→v4.0（随 BOX 正文版本）。
+- 说明：skill 内部检查清单（8 项/§3）为本 skill 自身操作化摘要，编号独立于 BOX 正文章节，保留不变；skill 是 BOX 规则的超集细化，不冲突。
+- BOX 侧同期变更（非本 skill 内容）：新增 knowledge/rules/rules-backup/ GitHub 规则离线备份目录；《通用长期记忆管理规范》v1.0.0 正式生效。
+
 ## 1.7.1 (2026-12-04)
 
 第二轮独立验收后的 5 项小修，配套 BOX v3.7.1；不改结构、不加脚本。
