@@ -1,5 +1,14 @@
 # CHANGELOG — box-kb skill
 
+## 1.7.5 (2026-12-06)
+
+对齐 BOX 2026-12-06 两项已确认规则，消除口径漂移（纯文案 patch）：
+
+- **project-ref 专区登记**：SKILL.md 分类例外与铁则、write-lifecycle.md §1「不按项目建子目录」补唯一已登记例外、§2.2 例外表新增行——`resources/project-ref/` 为用户授权的项目外部参考资料专区，允许项目英文名作子目录，仅限外部参考资料，不得作为项目工作区。
+- **一二级目录定位 README 约定**：write-lifecycle.md §2.6 与 SKILL.md 铁则补「新建板块目录同步配简明定位 README；局部 README 属固定入口不算平铺；box-old 不适用」。
+- write-lifecycle.md 头部对应 BOX 版本 v3.6→v4.0；runtime.json skill_version 1.7.4→1.7.5（box_version_seen 维持 v4.0）。
+- 同日 BOX 侧已对齐：根 README 标题/版本 v3.7.1→v4.0，STORAGE-RULES §2 平铺豁免与 §5 补 README 约定，CHANGELOG 已记。
+
 ## 1.7.4 (2026-12-06)
 
 用户纠正：v1.7.3 的占位表述仍绑定特定机器视角（「NAS 本机」「维护者本机」），其他 Agent 无法访问该机器。统一改为 **Agent 自身接入配置规定的 BOX 目录**：

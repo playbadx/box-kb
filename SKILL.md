@@ -22,7 +22,7 @@ BOX 是用户所有 AI 助理（ChatGPT / Hermes / workbuddy / Codex）与所有
 **判断 → 分类 → 查重 → 命名 → 检查 → 存放 → 核验 → 反馈**
 
 1. **判断**：过入库 4 问（见 write-lifecycle.md §1），不符合收录范围的不进 BOX。
-2. **分类**：三步不可颠倒——**资料性质定一级目录 → 板块取固定词表 → 细分主题按对象划分**（见 write-lifecycle.md §2）。词表：`rules`/`ai`/`tech`/`market`/`design`/`business`，另有受限板块 `general`；`market` 下辖 `crypto`/`stocks`/`macro`。**例外**：`resources/` 与 `outputs/` 不套 `market/` 中间层；`resources/standard-project/` 内部结构保留原样。
+2. **分类**：三步不可颠倒——**资料性质定一级目录 → 板块取固定词表 → 细分主题按对象划分**（见 write-lifecycle.md §2）。词表：`rules`/`ai`/`tech`/`market`/`design`/`business`，另有受限板块 `general`；`market` 下辖 `crypto`/`stocks`/`macro`。**例外**：`resources/` 与 `outputs/` 不套 `market/` 中间层；`resources/standard-project/` 内部结构保留原样；`resources/project-ref/` 为用户授权的项目外部参考资料专区（允许项目英文名子目录，不作项目工作区）。
 3. **查重**：INDEX 与同主题检索，有权威正文则增量更新，不另起新文件。
 4. **命名**：长期知识 `主题.md`；研究 `YYYY-MM-DD-主题.md`；地址库 `主题-地址库.md`；确定唯一目标路径。
 5. **检查**：过写前强制检查 8 项（write-lifecycle.md §3）。**拦截不是提示**——平铺一级目录、建同义目录、重复建档、入库运行日志、建无职责目录，一律拒绝并重新分类。
@@ -55,7 +55,7 @@ BOX 是用户所有 AI 助理（ChatGPT / Hermes / workbuddy / Codex）与所有
 - **先定性质再定主题**：knowledge 存结论、research 存过程、resources 存原件、outputs 存交付载体、inbox 只过渡。同一业务可跨目录出现，但资料性质必须不同。
 - **板块名只能用词表**，不造同义词；`market` 下辖 `crypto`/`stocks`/`macro`；细分主题按对象划分——**地址库统一 `wallet`，不因来源另建**。
 - **目录名小写横线单数**（`wallet` 不是 `wallets`）；禁 `misc`/`other`/`temp`/`new`/`test`。
-- **禁止普通业务文件平铺一级目录**；写入前必须实际读父目录，不能凭记忆判断有无同义目录。
+- **禁止普通业务文件平铺一级目录**；写入前必须实际读父目录，不能凭记忆判断有无同义目录。各目录定位 `README.md` 属固定入口不算平铺；新建板块目录同步配简明定位 README（2026-12-06 用户要求）。
 - 同主题先查重，增量更新唯一权威正文，不制造两个有效版本。
 - **更新直接原位覆盖**（2026-12-03 用户决策，不再移入归档）→ **读回核验** → 重大变更记 CHANGELOG。历史靠 Dropbox 版本历史（短期）+ 用户整库备份（长期，待建）。
 - 永久删除、清空 box-old 历史档案、改 BOX-ID.json、覆盖他人写入——均须用户当次明确授权。
