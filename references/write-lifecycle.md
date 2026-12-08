@@ -39,7 +39,6 @@
 | 例外 | 规则 |
 |---|---|
 | `resources/`、`outputs/` 不套 `market/` 层 | 直接 `resources/crypto/`、`outputs/design/`；子板块名必须与 `market` 下**同名**（`crypto`/`stocks`/`macro`），不写 `cryptocurrency`、`stock` |
-| `resources/standard-project/` | 模板内部结构由模板定义，不套用 BOX 命名规则，不复制到其他一级目录 |
 | `general` | **受限板块**，只用于确实跨板块、无法归入任何具体板块的资料；写入前必须说明「为什么不归入已有板块」；**不得当作「不知道放哪」的兜底**——那是 `inbox/` 的职责。主题积累到可独立成板块时迁入具体板块 |
 | `resources/project-ref/` | **用户授权专区**（2026-12-06 确认）：项目外部参考资料库，允许项目英文名作子目录（如 `era/`、`playbad/`）；仅限外部渠道参考资料，禁项目源码/脚本/运行日志/进度/凭据，**不得作为项目工作区**；边界见其 README |
 
@@ -76,7 +75,7 @@ Meme 的三类资料分属三处，不合并：
 | 跨板块通用素材 | `resources/general/` | 原文件名或 `主题-资料.md` |
 | 跨板块通用知识 | `knowledge/general/` | `主题.md` |
 | 钱包地址库 | `resources/crypto/wallet/` | `主题-地址库.md` |
-| 标准项目模板 | `resources/standard-project/` | 保留模板内部结构 |
+| 标准项目模板 | 不在 BOX 内 | GitHub `playbadx/project-template`，BOX 只留获取指引 |
 | 可交付设计成品 | `outputs/design/` | `主题-YYYY-MM-DD.ext` |
 | 其他板块交付物 | `outputs/{板块}/` | `主题-YYYY-MM-DD.ext` |
 | 归属未明 | `inbox/` | 原文件名 |

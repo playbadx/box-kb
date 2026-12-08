@@ -22,7 +22,7 @@ BOX 是用户所有 AI 助理（ChatGPT / Hermes / workbuddy / Codex）与所有
 **判断 → 分类 → 查重 → 命名 → 检查 → 存放 → 核验 → 反馈**
 
 1. **判断**：过入库 4 问（见 write-lifecycle.md §1），不符合收录范围的不进 BOX。
-2. **分类**：三步不可颠倒——**资料性质定一级目录 → 板块取固定词表 → 细分主题按对象划分**（见 write-lifecycle.md §2）。词表：`rules`/`ai`/`tech`/`market`/`design`/`business`，另有受限板块 `general`；`market` 下辖 `crypto`/`stocks`/`macro`。**例外**：`resources/` 与 `outputs/` 不套 `market/` 中间层；`resources/standard-project/` 内部结构保留原样；`resources/project-ref/` 为用户授权的项目外部参考资料专区（允许项目英文名子目录，不作项目工作区）。
+2. **分类**：三步不可颠倒——**资料性质定一级目录 → 板块取固定词表 → 细分主题按对象划分**（见 write-lifecycle.md §2）。词表：`rules`/`ai`/`tech`/`market`/`design`/`business`，另有受限板块 `general`；`market` 下辖 `crypto`/`stocks`/`macro`。**例外**：`resources/` 与 `outputs/` 不套 `market/` 中间层；`resources/project-ref/` 为用户授权的项目外部参考资料专区（允许项目英文名子目录，不作项目工作区）。标准项目模板不在 BOX，唯一源为 GitHub `playbadx/project-template`，BOX 只保留获取指引。
 3. **查重**：INDEX 与同主题检索，有权威正文则增量更新，不另起新文件。
 4. **命名**：长期知识 `主题.md`；研究 `YYYY-MM-DD-主题.md`；地址库 `主题-地址库.md`；确定唯一目标路径。
 5. **检查**：过写前强制检查 8 项（write-lifecycle.md §3）。**拦截不是提示**——平铺一级目录、建同义目录、重复建档、入库运行日志、建无职责目录，一律拒绝并重新分类。

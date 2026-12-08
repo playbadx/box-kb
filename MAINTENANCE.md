@@ -93,7 +93,7 @@
 - `BOX-ID.json` 的 `box_version` 与 `runtime.json` 的 `box_version_seen` 相同。
 - `runtime.json` 的 `skill_version` 与 CHANGELOG 顶部版本相同。
 - 词表（含 `general` 与三条例外）在 BOX 正文与 skill 两侧一致。
-- 路径示例抽查：`resources/crypto/wallet/`、`resources/standard-project/`、`outputs/design/` 与 BOX 实际结构一致。
+- 路径示例抽查：`resources/crypto/wallet/`、`resources/project-ref/`、`outputs/design/` 与 BOX 实际结构一致；`resources/standard-project/` 已迁出（现于 GitHub `playbadx/project-template`），不应再出现。
 
 ## 一致性自检（升级后必做）
 

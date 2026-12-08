@@ -8,7 +8,7 @@
 4. **找内容**：从 `box/knowledge/INDEX.md`（知识发现入口，含权威正文和来源线索）定位目标文件；INDEX 未覆盖时按目录结构浏览：
    - `knowledge/`：rules（通用准则）/ ai / tech / market（crypto|stocks|macro）/ design / general
    - `research/`：ai / tech / market（crypto|stocks|macro）/ business / design / general
-   - `resources/`：crypto（wallet|meme|airdrop|defi）/ stocks / macro / ai / design / general / standard-project
+   - `resources/`：crypto（wallet|meme|airdrop|defi）/ stocks / macro / ai / design / general / project-ref
    - `outputs/`：design / {板块}
    - `inbox/`：未分类待归档资料
 5. **取文件**：用本设备通道读取相对路径，如 `knowledge/INDEX.md`（WebDAV 通道可用 `scripts/box_dav.sh get`；文件系统/Dropbox 直接读）。

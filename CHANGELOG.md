@@ -1,5 +1,19 @@
 # CHANGELOG — box-kb skill
 
+## 1.7.6 (2026-12-08)
+
+标准项目模板迁出 BOX、改由 GitHub 唯一维护，skill 内 4 处指向 `resources/standard-project/` 的引用同步修正（避免指向已不存在的路径）：
+
+- **SKILL.md**：分类例外的「`resources/standard-project/` 内部结构保留原样」删除，改为一句说明「标准项目模板不在 BOX，唯一源为 GitHub `playbadx/project-template`，BOX 只保留获取指引」。
+- **references/retrieval.md**：`resources/` 浏览清单末项 `standard-project` → `project-ref`（该目录已不存在，`project-ref` 才是现存专区）。
+- **references/write-lifecycle.md**：§2.2 例外表删 `resources/standard-project/` 行（`general`、`project-ref` 两行保留不变）；§4 映射表「标准项目模板」目标路径改为「不在 BOX / GitHub `playbadx/project-template`」。
+- **MAINTENANCE.md**：路径抽查示例 `resources/standard-project/` 换成 `resources/project-ref/`，并注明前者已迁出、不应再出现。
+- runtime.json skill_version 1.7.5→1.7.6。
+
+**影响面**：仅路径引用与分类例外表述；存放规则、命名规则、核验流程均未变。其他 Agent 升级后无需改变自身用法，只需知道标准项目模板改从 GitHub 获取（入口 `box/标准项目模板获取指引.md`）。
+
+**同日 BOX 侧变更**：删除 `resources/standard-project/`（备份 `box/box-old/standard-project-backup-20261208/`，108 文件），新增根目录 `box/标准项目模板获取指引.md`。
+
 ## 1.7.5 (2026-12-06)
 
 对齐 BOX 2026-12-06 两项已确认规则，消除口径漂移（纯文案 patch）：
